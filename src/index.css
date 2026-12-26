@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-ivory: #FCFBF8;
+  --color-alabaster: #F6F3EC;
+  --color-limestone: #EFEAE0;
+  --color-travertine: #E6DFD2;
+  --color-sand: #D8CFC0;
+  --color-champagne: #9C7A54;
+  --color-champagne-dark: #826341;
+  --color-champagne-soft: #C6A984;
+  --color-taupe-ink: #3A352F;
+  --color-stone-muted: #6E675E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-taupe-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Converts pure-white transparent brand logos into warm architectural espresso-taupe (#3A352F) for crisp legibility on light ivory surfaces */
+.logo-warm-ink {
+  filter: brightness(0) saturate(100%) invert(18%) sepia(11%) saturate(420%) hue-rotate(352deg) brightness(95%) contrast(90%);
+}
+
+.logo-warm-bronze {
+  filter: brightness(0) saturate(100%) invert(48%) sepia(24%) saturate(650%) hue-rotate(352deg) brightness(94%) contrast(88%);
+}
+
+/* Light, airy frosted backdrop for native dialog lightbox */
+dialog.cv-lightbox::backdrop {
+  background: rgba(246, 243, 236, 0.86);
+  backdrop-filter: blur(12px);
+}
+
+dialog.cv-lightbox[open] {
+  animation: cv-fade-scale 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cv-fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  dialog.cv-lightbox[open] {
+    animation: none;
+  }
+}
