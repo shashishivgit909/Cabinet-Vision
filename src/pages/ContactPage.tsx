@@ -73,63 +73,63 @@ export function ContactPage() {
 
   return (
     <>
-      {/* Light Editorial Header */}
-      <section className="border-b border-[#E6DFD2] bg-gradient-to-b from-[#F3EEE4] to-[#FAF7F1] py-20 sm:py-24">
+      {/* Editorial Taupe Header */}
+      <section className="border-b border-[#706C69]/55 bg-gradient-to-b from-[#3E3A39] to-[#4C4847] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <p className="text-[11px] font-semibold tracking-[0.24em] text-[#8F6C46] uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.24em] text-[#BFB79C] uppercase">
             Contact Us
           </p>
-          <h1 className="mt-3 font-serif text-5xl font-light text-[#3A352F] sm:text-6xl">
+          <h1 className="mt-3 font-serif text-5xl font-light text-white sm:text-6xl">
             Let’s Bring Your Vision to Life
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#665F56]">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#DDD9CE]">
             We are here to help you bring your cabinet design vision to life. Whether you have inquiries, want to collaborate, or need consultations, feel free to reach out to our team. We are excited to discuss how we can turn your ideas into reality.
           </p>
         </div>
       </section>
 
       {/* Main Content Split */}
-      <section className="bg-[#FCFBF8] py-16 sm:py-20">
+      <section className="bg-[#4C4847] py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-12">
           {/* Left: Consultation Form */}
           <div className="lg:col-span-7">
-            <div className="border border-[#E4DDD0] bg-white p-7 shadow-xs sm:p-10">
-              <div className="border-b border-[#F0EAE0] pb-6">
-                <h2 className="font-serif text-3xl font-normal text-[#3A352F]">
+            <div className="border border-[#706C69]/70 bg-[#585452] p-7 shadow-lg shadow-black/20 sm:p-10">
+              <div className="border-b border-[#706C69]/60 pb-6">
+                <h2 className="font-serif text-3xl font-normal text-white">
                   Schedule a Consultation
                 </h2>
-                <p className="mt-2 text-sm text-[#6E675E]">
-                  All questions with an <span className="font-semibold text-[#8F6C46]">*</span> are
+                <p className="mt-2 text-sm text-[#DDD9CE]">
+                  All questions with an <span className="font-semibold text-[#BFB79C]">*</span> are
                   required fields. Please see our{' '}
                   <Link
                     to="/privacy-policy"
-                    className="font-medium text-[#3A352F] underline decoration-[#B8966E] underline-offset-4 hover:text-[#826341]"
+                    className="font-medium text-white underline decoration-[#BFB79C] underline-offset-4 hover:text-[#DDD9CE]"
                   >
                     privacy policy
                   </Link>{' '}
                   for how we will use your information.
                 </p>
-                <p className="mt-3 inline-block border border-[#EAE2D4] bg-[#FAF7F1] px-3.5 py-2 text-xs font-medium text-[#5E574E]">
+                <p className="mt-3 inline-block border border-[#706C69]/75 bg-[#3E3A39] px-3.5 py-2 text-xs font-medium text-[#DDD9CE]">
                   {SITE_INFO.contactAvailability}
                 </p>
               </div>
 
               {submitted ? (
                 <div className="py-10 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F5EFE5] text-[#8F6C46]">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#BFB79C]/50 bg-[#3E3A39] text-[#BFB79C]">
                     <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 font-serif text-3xl text-[#3A352F]">
+                  <h3 className="mt-5 font-serif text-3xl text-white">
                     Thank You, {submitted.firstName}
                   </h3>
-                  <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#6E675E]">
+                  <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#DDD9CE]">
                     Your consultation inquiry for{' '}
-                    <span className="font-medium text-[#3A352F]">
+                    <span className="font-medium text-white">
                       {submitted.projectTypes.join(', ')}
                     </span>{' '}
                     has been prepared. Our San Jose showroom team will follow up at{' '}
-                    <span className="font-medium text-[#3A352F]">{submitted.email}</span> or{' '}
-                    <span className="font-medium text-[#3A352F]">
+                    <span className="font-medium text-white">{submitted.email}</span> or{' '}
+                    <span className="font-medium text-white">
                       {submitted.countryCode} {submitted.phone}
                     </span>
                     .
@@ -137,7 +137,7 @@ export function ContactPage() {
                   <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                     <a
                       href={SITE_INFO.phoneHref}
-                      className="inline-flex items-center gap-2 bg-[#9C7A54] px-6 py-3 text-xs font-medium tracking-[0.16em] text-white uppercase hover:bg-[#826341]"
+                      className="inline-flex items-center gap-2 border border-[#DDD9CE] bg-[#DDD9CE] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#3E3A39] uppercase transition-colors hover:bg-[#4C4847] hover:text-[#DDD9CE]"
                     >
                       <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Call {SITE_INFO.phoneDisplay}</span>
@@ -148,7 +148,7 @@ export function ContactPage() {
                         setSubmitted(null);
                         setForm(INITIAL_STATE);
                       }}
-                      className="border border-[#D8CFC0] bg-white px-6 py-3 text-xs font-medium tracking-[0.16em] text-[#3A352F] uppercase hover:border-[#9C7A54]"
+                      className="border border-[#DDD9CE]/75 bg-[#3E3A39] px-6 py-3 text-xs font-medium tracking-[0.16em] text-[#DDD9CE] uppercase transition-colors hover:bg-[#DDD9CE] hover:text-[#3E3A39]"
                     >
                       Send Another Inquiry
                     </button>
@@ -159,9 +159,9 @@ export function ContactPage() {
                   {error && (
                     <div
                       role="alert"
-                      className="flex items-center gap-2.5 border border-[#DFC496] bg-[#FBF6EB] px-4 py-3 text-sm text-[#7A5926]"
+                      className="flex items-center gap-2.5 border border-[#BFB79C] bg-[#3E3A39] px-4 py-3 text-sm text-[#DDD9CE]"
                     >
-                      <AlertCircle className="h-4 w-4 shrink-0 text-[#9C7A54]" aria-hidden="true" />
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#BFB79C]" aria-hidden="true" />
                       <span>{error}</span>
                     </div>
                   )}
@@ -171,9 +171,9 @@ export function ContactPage() {
                     <div>
                       <label
                         htmlFor="firstName"
-                        className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                        className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                       >
-                        First name <span className="text-[#8F6C46]">*</span>
+                        First name <span className="text-[#BFB79C]">*</span>
                       </label>
                       <input
                         id="firstName"
@@ -183,16 +183,16 @@ export function ContactPage() {
                         autoComplete="given-name"
                         value={form.firstName}
                         onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-                        className="mt-2 w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="lastName"
-                        className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                        className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                       >
-                        Last name <span className="text-[#8F6C46]">*</span>
+                        Last name <span className="text-[#BFB79C]">*</span>
                       </label>
                       <input
                         id="lastName"
@@ -202,7 +202,7 @@ export function ContactPage() {
                         autoComplete="family-name"
                         value={form.lastName}
                         onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-                        className="mt-2 w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -211,7 +211,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="companyName"
-                      className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                      className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                     >
                       Company name
                     </label>
@@ -222,7 +222,7 @@ export function ContactPage() {
                       autoComplete="organization"
                       value={form.companyName}
                       onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-                      className="mt-2 w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                      className="mt-2 w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                     />
                   </div>
 
@@ -231,9 +231,9 @@ export function ContactPage() {
                     <div>
                       <label
                         htmlFor="email"
-                        className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                        className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                       >
-                        Email <span className="text-[#8F6C46]">*</span>
+                        Email <span className="text-[#BFB79C]">*</span>
                       </label>
                       <input
                         id="email"
@@ -243,23 +243,23 @@ export function ContactPage() {
                         autoComplete="email"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="mt-2 w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="phone"
-                        className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                        className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                       >
-                        Phone <span className="text-[#8F6C46]">*</span>
+                        Phone <span className="text-[#BFB79C]">*</span>
                       </label>
                       <div className="mt-2 flex">
                         <select
                           aria-label="Country code"
                           value={form.countryCode}
                           onChange={(e) => setForm({ ...form, countryCode: e.target.value })}
-                          className="border border-r-0 border-[#DDD5C7] bg-[#F3EEE4] px-2.5 py-2.5 text-xs text-[#3A352F] focus:border-[#9C7A54] focus:outline-none"
+                          className="border border-r-0 border-[#706C69] bg-[#4C4847] px-2.5 py-2.5 text-xs text-[#DDD9CE] focus:border-[#DDD9CE] focus:outline-none"
                         >
                           <option value="+1">US +1</option>
                           <option value="+1 (CA)">CA +1</option>
@@ -275,7 +275,7 @@ export function ContactPage() {
                           placeholder="(408) 555-0199"
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                          className="w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                          className="w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white placeholder:text-[#95918B] transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -285,7 +285,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="address"
-                      className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                      className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                     >
                       Address
                     </label>
@@ -296,14 +296,14 @@ export function ContactPage() {
                       autoComplete="street-address"
                       value={form.address}
                       onChange={(e) => setForm({ ...form, address: e.target.value })}
-                      className="mt-2 w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                      className="mt-2 w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                     />
                   </div>
 
                   {/* Project Type Checkboxes */}
                   <fieldset>
-                    <legend className="text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase">
-                      Project type <span className="text-[#8F6C46]">*</span>
+                    <legend className="text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase">
+                      Project type <span className="text-[#BFB79C]">*</span>
                     </legend>
                     <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                       {PROJECT_TYPES.map((type) => {
@@ -313,15 +313,15 @@ export function ContactPage() {
                             key={type}
                             className={`flex cursor-pointer items-center gap-2.5 border px-3.5 py-2.5 text-sm transition-colors ${
                               checked
-                                ? 'border-[#9C7A54] bg-[#F5EFE5] font-medium text-[#3A352F]'
-                                : 'border-[#E4DDD0] bg-[#FCFBF8] text-[#5E574E] hover:border-[#C7BCAA]'
+                                ? 'border-[#DDD9CE] bg-[#4C4847] font-medium text-white'
+                                : 'border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] hover:border-[#B9B5AC]'
                             }`}
                           >
                             <input
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleMulti('projectTypes', type)}
-                              className="h-4 w-4 accent-[#9C7A54]"
+                              className="h-4 w-4 accent-[#DDD9CE]"
                             />
                             <span>{type}</span>
                           </label>
@@ -335,7 +335,7 @@ export function ContactPage() {
                     <div>
                       <label
                         htmlFor="designName"
-                        className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                        className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                       >
                         Design Name
                       </label>
@@ -346,14 +346,14 @@ export function ContactPage() {
                         placeholder="e.g., AV-6070 Blackwood, Shaker, etc."
                         value={form.designName}
                         onChange={(e) => setForm({ ...form, designName: e.target.value })}
-                        className="mt-2 w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] placeholder:text-[#A49B8E] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white placeholder:text-[#95918B] transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="timeline"
-                        className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                        className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                       >
                         Timeline for project:
                       </label>
@@ -364,14 +364,14 @@ export function ContactPage() {
                         placeholder="e.g., 2–3 months, Fall 2026"
                         value={form.timeline}
                         onChange={(e) => setForm({ ...form, timeline: e.target.value })}
-                        className="mt-2 w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] placeholder:text-[#A49B8E] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                        className="mt-2 w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white placeholder:text-[#95918B] transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   {/* How did you hear about us? */}
                   <fieldset>
-                    <legend className="text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase">
+                    <legend className="text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase">
                       How did you hear about us?
                     </legend>
                     <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -382,15 +382,15 @@ export function ContactPage() {
                             key={option}
                             className={`flex cursor-pointer items-center gap-2.5 border px-3.5 py-2.5 text-sm transition-colors ${
                               checked
-                                ? 'border-[#9C7A54] bg-[#F5EFE5] font-medium text-[#3A352F]'
-                                : 'border-[#E4DDD0] bg-[#FCFBF8] text-[#5E574E] hover:border-[#C7BCAA]'
+                                ? 'border-[#DDD9CE] bg-[#4C4847] font-medium text-white'
+                                : 'border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] hover:border-[#B9B5AC]'
                             }`}
                           >
                             <input
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleMulti('hearAbout', option)}
-                              className="h-4 w-4 accent-[#9C7A54]"
+                              className="h-4 w-4 accent-[#DDD9CE]"
                             />
                             <span>{option}</span>
                           </label>
@@ -403,7 +403,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="referredBy"
-                      className="block text-xs font-medium tracking-[0.1em] text-[#524B43] uppercase"
+                      className="block text-xs font-medium tracking-[0.1em] text-[#DDD9CE] uppercase"
                     >
                       If you were referred to us, who do we thank for this opportunity?
                     </label>
@@ -413,13 +413,13 @@ export function ContactPage() {
                       type="text"
                       value={form.referredBy}
                       onChange={(e) => setForm({ ...form, referredBy: e.target.value })}
-                      className="mt-2 w-full border border-[#DDD5C7] bg-[#FCFBF8] px-3.5 py-2.5 text-sm text-[#3A352F] transition-colors focus:border-[#9C7A54] focus:bg-white focus:outline-none"
+                      className="mt-2 w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-[#9C7A54] px-8 py-4 text-xs font-medium tracking-[0.2em] text-white uppercase transition-colors hover:bg-[#826341] sm:w-auto"
+                    className="w-full border border-[#DDD9CE] bg-[#DDD9CE] px-8 py-4 text-xs font-semibold tracking-[0.2em] text-[#3E3A39] uppercase transition-colors hover:bg-[#4C4847] hover:text-[#DDD9CE] sm:w-auto"
                   >
                     Submit
                   </button>
@@ -428,29 +428,29 @@ export function ContactPage() {
             </div>
           </div>
 
-          {/* Right: Warm Limestone Showroom Location, Hours, Map & Privacy */}
+          {/* Right: Showroom Location, Hours, Map & Privacy */}
           <aside className="space-y-6 lg:col-span-5">
-            <div className="border border-[#E4DDD0] bg-[#F4EFE6] p-8 text-[#3A352F]">
-              <p className="text-[11px] font-semibold tracking-[0.22em] text-[#8F6C46] uppercase">
+            <div className="border border-[#706C69]/70 bg-[#3E3A39] p-8 text-[#DDD9CE]">
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-[#BFB79C] uppercase">
                 San Jose Showroom
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-light text-[#3A352F]">
+              <h2 className="mt-2 font-serif text-3xl font-light text-white">
                 Visit Cabinet Visions
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#665F56]">
+              <p className="mt-2 text-sm leading-relaxed text-[#DDD9CE]">
                 Located in the heart of Tile Mile in San Jose, inside the Apex Marble warehouse.
               </p>
 
-              <ul className="mt-7 space-y-5 border-t border-[#E2D9C9] pt-6 text-sm">
+              <ul className="mt-7 space-y-5 border-t border-[#706C69]/60 pt-6 text-sm">
                 <li className="flex items-start gap-3.5">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#9C7A54]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#BFB79C]" aria-hidden="true" />
                   <div>
-                    <p className="font-medium text-[#3A352F]">{SITE_INFO.addressFull}</p>
+                    <p className="font-medium text-white">{SITE_INFO.addressFull}</p>
                     <a
                       href={SITE_INFO.mapsUrl}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#826341] hover:underline"
+                      className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#DDD9CE] hover:text-white hover:underline"
                     >
                       <span>Open in Google Maps</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -459,12 +459,12 @@ export function ContactPage() {
                 </li>
 
                 <li className="flex items-start gap-3.5">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#9C7A54]" aria-hidden="true" />
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#BFB79C]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs text-[#7A7266]">Phone</p>
+                    <p className="text-xs text-[#B9B5AC]">Phone</p>
                     <a
                       href={SITE_INFO.phoneHref}
-                      className="font-medium text-[#3A352F] transition-colors hover:text-[#826341]"
+                      className="font-medium text-white transition-colors hover:text-[#BFB79C]"
                     >
                       {SITE_INFO.phoneDisplay}
                     </a>
@@ -472,12 +472,12 @@ export function ContactPage() {
                 </li>
 
                 <li className="flex items-start gap-3.5">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#9C7A54]" aria-hidden="true" />
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#BFB79C]" aria-hidden="true" />
                   <div>
-                    <p className="text-xs text-[#7A7266]">Email</p>
+                    <p className="text-xs text-[#B9B5AC]">Email</p>
                     <a
                       href={SITE_INFO.emailHref}
-                      className="font-medium text-[#3A352F] transition-colors hover:text-[#826341]"
+                      className="font-medium text-white transition-colors hover:text-[#BFB79C]"
                     >
                       {SITE_INFO.emailDisplay}
                     </a>
@@ -485,12 +485,12 @@ export function ContactPage() {
                 </li>
 
                 <li className="flex items-start gap-3.5">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#9C7A54]" aria-hidden="true" />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#BFB79C]" aria-hidden="true" />
                   <div>
-                    <p className="font-medium text-[#3A352F]">Business Hours</p>
-                    <p className="mt-0.5 text-xs text-[#5E574E]">{SITE_INFO.hoursShort}</p>
-                    <p className="mt-1 text-xs font-medium text-[#8F6C46]">{SITE_INFO.hoursNote}</p>
-                    <p className="mt-2 text-xs text-[#6E675E]">
+                    <p className="font-medium text-white">Business Hours</p>
+                    <p className="mt-0.5 text-xs text-[#DDD9CE]">{SITE_INFO.hoursShort}</p>
+                    <p className="mt-1 text-xs font-medium text-[#BFB79C]">{SITE_INFO.hoursNote}</p>
+                    <p className="mt-2 text-xs text-[#B9B5AC]">
                       Consultations: Mon–Sat, 9:00 AM – 4:30 PM by appointment. Closed Sunday.
                     </p>
                   </div>
@@ -499,7 +499,7 @@ export function ContactPage() {
             </div>
 
             {/* Embedded Showroom Map */}
-            <div className="overflow-hidden border border-[#E4DDD0] bg-white shadow-xs">
+            <div className="overflow-hidden border border-[#706C69]/70 bg-[#3E3A39] shadow-sm">
               <iframe
                 title="Cabinet Visions San Jose Showroom Map"
                 src={`https://maps.google.com/maps?q=${SITE_INFO.mapsEmbedQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
@@ -512,14 +512,14 @@ export function ContactPage() {
             </div>
 
             {/* Privacy Assurance Card */}
-            <div className="border border-[#E4DDD0] bg-[#FAF7F1] p-6">
+            <div className="border border-[#706C69]/70 bg-[#585452] p-6">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#9C7A54]" aria-hidden="true" />
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#BFB79C]" aria-hidden="true" />
                 <div>
-                  <h3 className="font-sans text-xs font-semibold tracking-[0.16em] text-[#3A352F] uppercase">
+                  <h3 className="font-sans text-xs font-semibold tracking-[0.16em] text-white uppercase">
                     Your Privacy Matters
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#665F56]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#DDD9CE]">
                     {SITE_INFO.privacySummary}
                   </p>
                 </div>

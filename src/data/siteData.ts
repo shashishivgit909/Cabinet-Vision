@@ -15,11 +15,12 @@ export interface ShowcaseItem {
 }
 
 export interface PartnerItem {
+  slug: string;
   name: string;
   category: string;
   url: string;
   logo: string;
-  logoType: 'dark-original' | 'white-to-dark' | 'full-color';
+  logoType: 'dark-original' | 'white-to-dark' | 'full-color' | 'light-plate';
   summary: string;
 }
 
@@ -217,6 +218,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
 
 export const VENDOR_PARTNERS: PartnerItem[] = [
   {
+    slug: 'hacker-kitchens',
     name: 'Häcker Kitchens',
     category: 'German Architectural Cabinetry',
     url: 'https://www.hackerkitchens.us/',
@@ -225,6 +227,7 @@ export const VENDOR_PARTNERS: PartnerItem[] = [
     summary: 'Precision-engineered German modern kitchens, real wood veneers, and handleless ART series.',
   },
   {
+    slug: 'bridgewood-cabinetry',
     name: 'Bridgewood Cabinetry',
     category: 'Custom & Semi-Custom Cabinetry',
     url: 'https://bridgewoodcabinetry.com/',
@@ -233,6 +236,7 @@ export const VENDOR_PARTNERS: PartnerItem[] = [
     summary: 'American-crafted custom cabinetry designed for kitchens, baths, and bespoke living spaces.',
   },
   {
+    slug: 'canyon-creek',
     name: 'Canyon Creek',
     category: 'Cabinetry Collections',
     url: 'https://www.canyoncreek.com/',
@@ -241,6 +245,7 @@ export const VENDOR_PARTNERS: PartnerItem[] = [
     summary: 'Frameless and framed cabinetry engineered for versatile style, finish depth, and longevity.',
   },
   {
+    slug: 'stoll-industries',
     name: 'Stoll Industries',
     category: 'Range Hoods & Metalwork',
     url: 'https://www.stollindustries.com/',
@@ -249,6 +254,7 @@ export const VENDOR_PARTNERS: PartnerItem[] = [
     summary: 'Handcrafted architectural metal range hoods, shelving, and custom interior accents.',
   },
   {
+    slug: 'electric-mirror',
     name: 'Electric Mirror',
     category: 'Lighted Mirrors & Bath Tech',
     url: 'https://electricmirror.com/',
@@ -257,6 +263,7 @@ export const VENDOR_PARTNERS: PartnerItem[] = [
     summary: 'Luxury illuminated mirrors and bath technology—available to experience in our showroom.',
   },
   {
+    slug: 'timberline',
     name: 'Timberline',
     category: 'Bath Vanities & Furniture',
     url: 'https://timberlinebp.com/',
@@ -265,6 +272,7 @@ export const VENDOR_PARTNERS: PartnerItem[] = [
     summary: 'Refined bath vanities and storage craftsmanship—featured live in our San Jose showroom.',
   },
   {
+    slug: 'berenson-hardware',
     name: 'Berenson Hardware',
     category: 'Decorative Cabinet Hardware',
     url: 'https://www.berensonhardware.com/',
@@ -273,14 +281,16 @@ export const VENDOR_PARTNERS: PartnerItem[] = [
     summary: 'Architectural pulls, knobs, and tactile hardware finishes to complete every cabinetry detail.',
   },
   {
+    slug: 'kitchen-cabinet-distributors',
     name: 'Kitchen Cabinet Distributors',
     category: 'KCD Cabinetry',
     url: 'https://www.kcdus.com/',
     logo: '/assets/partners/kcd.svg',
-    logoType: 'dark-original',
+    logoType: 'light-plate',
     summary: 'Dependable, stylish kitchen and bath cabinetry lines crafted for streamlined residential projects.',
   },
   {
+    slug: 'apex-marble',
     name: 'Apex Marble, Inc.',
     category: 'Sister Company · Stone & Tile',
     url: 'https://apexmarbleinc.com/',
@@ -289,6 +299,18 @@ export const VENDOR_PARTNERS: PartnerItem[] = [
     summary: 'Our sister company sharing 1730 Junction Ave—curating fine natural stone, quartz, and tile.',
   },
 ];
+
+export const COLLECTION_PARTNERS = VENDOR_PARTNERS.filter((partner) =>
+  SHOWCASE_ITEMS.some((item) => item.brand === partner.name)
+);
+
+export function getPartnerByBrand(brand: string): PartnerItem | undefined {
+  return VENDOR_PARTNERS.find((partner) => partner.name === brand);
+}
+
+export function getPartnerCollectionItems(partnerName: string): ShowcaseItem[] {
+  return SHOWCASE_ITEMS.filter((item) => item.brand === partnerName);
+}
 
 export const FEATURED_SPOTLIGHT = {
   eyebrow: 'Showroom Material Spotlight · @cabinetvisions',

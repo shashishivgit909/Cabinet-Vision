@@ -11,7 +11,7 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FCFBF8] text-[#3A352F]">
+    <div className="flex min-h-screen flex-col bg-[#4C4847] text-[#DDD9CE]">
       <Navbar />
       <main id="main-content" className="flex-1">
         <Outlet />

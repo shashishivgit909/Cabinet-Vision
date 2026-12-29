@@ -6,9 +6,9 @@ interface BrandLogoProps {
 }
 
 /**
- * Renders the clean, box-free Cabinet Visions three-part logo lockup
+ * Renders the official Cabinet Visions three-part logo lockup
  * (CV monogram + "Cabinet Visions" wordmark + full-width "THE PINNACLE OF DESIGN" tagline)
- * in warm architectural espresso-taupe and champagne-bronze directly on light surfaces.
+ * in the exact pure white header color used on cabinetvisions.com across all placements.
  */
 export function BrandLogo({ size = 'sm', className = '' }: BrandLogoProps) {
   const sizes = {
@@ -36,7 +36,7 @@ export function BrandLogo({ size = 'sm', className = '' }: BrandLogoProps) {
         alt="Cabinet Visions logo"
         width={197}
         height={197}
-        className={`logo-warm-ink ${sizes.monogram} shrink-0 object-contain transition-transform duration-300 group-hover:scale-105`}
+        className={`logo-brand-header ${sizes.monogram} shrink-0 object-contain transition-transform duration-300 group-hover:scale-105`}
       />
       <span className={`flex flex-col justify-center ${sizes.textCol}`}>
         <img
@@ -44,14 +44,14 @@ export function BrandLogo({ size = 'sm', className = '' }: BrandLogoProps) {
           alt="Cabinet Visions"
           width={602}
           height={81}
-          className="logo-warm-ink h-auto w-full object-contain"
+          className="logo-brand-header h-auto w-full object-contain"
         />
         <img
           src={SITE_INFO.logos.tagline}
           alt="The Pinnacle of Design"
           width={600}
           height={26}
-          className="logo-warm-bronze h-auto w-full object-contain opacity-90"
+          className="logo-brand-header h-auto w-full object-contain"
         />
       </span>
     </span>

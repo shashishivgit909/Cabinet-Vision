@@ -50,20 +50,20 @@ export function LightboxModal({ items, activeIndex, onClose, onSelect }: Lightbo
         if (e.target === dialogRef.current) onClose();
       }}
       aria-label={current ? `Gallery preview: ${current.title}` : 'Gallery preview'}
-      className="cv-lightbox m-auto max-h-[94vh] w-[min(94vw,1120px)] overflow-visible bg-transparent p-0 text-[#3A352F] focus:outline-none"
+      className="cv-lightbox m-auto max-h-[94vh] w-[min(94vw,1120px)] overflow-visible bg-transparent p-0 text-[#DDD9CE] focus:outline-none"
     >
       {current && activeIndex !== null && (
-        <div className="relative flex flex-col overflow-hidden border border-[#DFD7C8] bg-[#FCFBF8] shadow-2xl shadow-[#5E5343]/20">
+        <div className="relative flex flex-col overflow-hidden border border-[#706C69] bg-[#4C4847] shadow-2xl shadow-black/50">
           {/* Top Bar */}
-          <div className="flex items-center justify-between border-b border-[#EAE4D8] bg-[#F6F3EC] px-5 py-3.5 sm:px-6">
+          <div className="flex items-center justify-between border-b border-[#706C69]/60 bg-[#3E3A39] px-5 py-3.5 sm:px-6">
             <div className="flex items-center gap-3">
-              <span className="text-[11px] font-semibold tracking-[0.2em] text-[#8F6C46] uppercase">
+              <span className="text-[11px] font-semibold tracking-[0.2em] text-[#BFB79C] uppercase">
                 {current.brand}
               </span>
-              <span className="text-[#C8BFA9]" aria-hidden="true">
+              <span className="text-[#706C69]" aria-hidden="true">
                 /
               </span>
-              <span className="text-xs text-[#6E675E]">
+              <span className="text-xs text-[#B9B5AC]">
                 {activeIndex + 1} / {items.length}
               </span>
             </div>
@@ -71,14 +71,14 @@ export function LightboxModal({ items, activeIndex, onClose, onSelect }: Lightbo
               type="button"
               onClick={onClose}
               aria-label="Close lightbox"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8CFC0] bg-white text-[#3A352F] transition-colors hover:border-[#9C7A54] hover:text-[#826341]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#706C69] bg-[#4C4847] text-[#DDD9CE] transition-colors hover:border-[#DDD9CE] hover:bg-[#DDD9CE] hover:text-[#3E3A39]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Image Stage */}
-          <div className="relative flex items-center justify-center bg-[#EFEAE0]">
+          <div className="relative flex items-center justify-center bg-[#343130]">
             <img
               src={current.image}
               alt={current.title}
@@ -91,7 +91,7 @@ export function LightboxModal({ items, activeIndex, onClose, onSelect }: Lightbo
                   type="button"
                   onClick={() => onSelect((activeIndex - 1 + items.length) % items.length)}
                   aria-label="Previous image"
-                  className="absolute left-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DFD7C8] bg-white/90 text-[#3A352F] shadow-sm backdrop-blur-sm transition-all hover:border-[#9C7A54] hover:bg-[#9C7A54] hover:text-white sm:left-5"
+                  className="absolute left-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DDD9CE]/50 bg-[#3E3A39]/90 text-[#DDD9CE] shadow-md backdrop-blur-sm transition-all hover:border-[#DDD9CE] hover:bg-[#DDD9CE] hover:text-[#3E3A39] sm:left-5"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -99,7 +99,7 @@ export function LightboxModal({ items, activeIndex, onClose, onSelect }: Lightbo
                   type="button"
                   onClick={() => onSelect((activeIndex + 1) % items.length)}
                   aria-label="Next image"
-                  className="absolute right-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DFD7C8] bg-white/90 text-[#3A352F] shadow-sm backdrop-blur-sm transition-all hover:border-[#9C7A54] hover:bg-[#9C7A54] hover:text-white sm:right-5"
+                  className="absolute right-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DDD9CE]/50 bg-[#3E3A39]/90 text-[#DDD9CE] shadow-md backdrop-blur-sm transition-all hover:border-[#DDD9CE] hover:bg-[#DDD9CE] hover:text-[#3E3A39] sm:right-5"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -108,15 +108,15 @@ export function LightboxModal({ items, activeIndex, onClose, onSelect }: Lightbo
           </div>
 
           {/* Caption Bar */}
-          <div className="flex flex-col gap-1.5 border-t border-[#EAE4D8] bg-[#FCFBF8] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-1.5 border-t border-[#706C69]/60 bg-[#4C4847] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-serif text-2xl font-normal text-[#3A352F]">{current.title}</h3>
-              <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-[#6E675E]">
+              <h3 className="font-serif text-2xl font-normal text-white">{current.title}</h3>
+              <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-[#B9B5AC]">
                 {current.description}
               </p>
             </div>
             {current.featuredInShowroom && (
-              <span className="mt-2 inline-flex shrink-0 self-start border border-[#D8C5AD] bg-[#F6EFE5] px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#826341] uppercase sm:mt-0 sm:self-center">
+              <span className="mt-2 inline-flex shrink-0 self-start border border-[#BFB79C]/60 bg-[#3E3A39] px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#DDD9CE] uppercase sm:mt-0 sm:self-center">
                 See in our showroom
               </span>
             )}

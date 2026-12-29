@@ -3,24 +3,29 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-ivory: #FCFBF8;
-  --color-alabaster: #F6F3EC;
-  --color-limestone: #EFEAE0;
-  --color-travertine: #E6DFD2;
-  --color-sand: #D8CFC0;
-  --color-champagne: #9C7A54;
-  --color-champagne-dark: #826341;
-  --color-champagne-soft: #C6A984;
-  --color-taupe-ink: #3A352F;
-  --color-stone-muted: #6E675E;
+
+  /* Official cabinetvisions.com palette tokens */
+  --color-cv-taupe: #4C4847;
+  --color-cv-taupe-deep: #3E3A39;
+  --color-cv-taupe-dark: #343130;
+  --color-cv-surface: #585452;
+  --color-cv-slate: #706C69;
+  --color-cv-olive: #726D63;
+  --color-cv-stone: #95918B;
+  --color-cv-khaki: #968F7D;
+  --color-cv-greige: #B9B5AC;
+  --color-cv-champagne: #BFB79C;
+  --color-cv-parchment: #DDD9CE;
+  --color-cv-cream: #F2EFE7;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
     font-family: var(--font-sans);
-    background-color: var(--color-ivory);
-    color: var(--color-taupe-ink);
+    background-color: var(--color-cv-taupe);
+    color: var(--color-cv-parchment);
   }
 
   h1, h2, h3, .font-display {
@@ -28,18 +33,19 @@
   }
 }
 
-/* Converts pure-white transparent brand logos into warm architectural espresso-taupe (#3A352F) for crisp legibility on light ivory surfaces */
-.logo-warm-ink {
-  filter: brightness(0) saturate(100%) invert(18%) sepia(11%) saturate(420%) hue-rotate(352deg) brightness(95%) contrast(90%);
+/* Keeps the official pure-white Cabinet Visions header logo color identical in all places */
+.logo-brand-header {
+  filter: none;
 }
 
-.logo-warm-bronze {
-  filter: brightness(0) saturate(100%) invert(48%) sepia(24%) saturate(650%) hue-rotate(352deg) brightness(94%) contrast(88%);
+/* Inverts dark-ink transparent vendor logos cleanly for dark architectural taupe cards */
+.partner-logo-invert {
+  filter: brightness(0) invert(1);
 }
 
-/* Light, airy frosted backdrop for native dialog lightbox */
+/* Deep architectural taupe frosted backdrop for native dialog lightbox */
 dialog.cv-lightbox::backdrop {
-  background: rgba(246, 243, 236, 0.86);
+  background: rgba(34, 31, 30, 0.88);
   backdrop-filter: blur(12px);
 }
 
