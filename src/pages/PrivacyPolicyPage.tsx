@@ -5,22 +5,16 @@ import { SITE_INFO } from '../data/siteData';
 export function PrivacyPolicyPage() {
   return (
     <>
-      <section className="border-b border-[#706C69]/55 bg-gradient-to-b from-[#3E3A39] to-[#4C4847] py-20 sm:py-24">
-        <div className="mx-auto max-w-4xl px-6">
-          <p className="text-[11px] font-semibold tracking-[0.24em] text-[#BFB79C] uppercase">
-            Trust &amp; Transparency
-          </p>
-          <h1 className="mt-3 font-serif text-5xl font-light text-white sm:text-6xl">
+      <section className="bg-[#4C4847] pt-8 pb-6 sm:pt-12 sm:pb-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <h1 className="font-serif text-3xl font-light text-white sm:text-4xl lg:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#DDD9CE]">
-            {SITE_INFO.privacySummary}
-          </p>
         </div>
       </section>
 
-      <section className="bg-[#4C4847] py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl space-y-8 px-6">
+      <section className="bg-[#4C4847] pt-2 pb-16 sm:pb-20">
+        <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <div className="border border-[#706C69]/70 bg-[#585452] p-8 sm:p-10">
             <div className="flex items-center gap-3 text-[#BFB79C]">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
@@ -29,28 +23,18 @@ export function PrivacyPolicyPage() {
               </h2>
             </div>
 
-            <div className="mt-6 space-y-5 text-sm leading-relaxed text-[#DDD9CE]">
-              <p>
-                At {SITE_INFO.brandName}, your trust matters. We collect only the information needed
-                to respond to your cabinetry inquiries, schedule showroom or onsite consultations,
-                and deliver design and ordering services for your project.
-              </p>
-              <p>
-                We will never sell or share your personal data with third parties for marketing
-                purposes. Any contact details, project preferences, or architectural plans you share
-                with our team stay private, secure, and in your control.
-              </p>
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#DDD9CE]">
+              <p>{SITE_INFO.privacySummary}</p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 border-t border-[#706C69]/60 pt-8 sm:grid-cols-2">
+            <div className="mt-7 grid grid-cols-1 gap-5 border-t border-[#706C69]/60 pt-7 sm:grid-cols-2">
               <div className="border border-[#706C69]/65 bg-[#3E3A39] p-5">
                 <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-white uppercase">
                   <Lock className="h-4 w-4 text-[#BFB79C]" aria-hidden="true" />
-                  <span>Information We Collect</span>
+                  <span>What We Collect</span>
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#DDD9CE]">
-                  Contact information you voluntarily submit through our consultation form—such as
-                  your name, company name, email, phone number, address, project type, and timeline.
+                <p className="mt-2 text-xs leading-relaxed text-[#DDD9CE]">
+                  Only the contact and project details you submit through our inquiry form.
                 </p>
               </div>
 
@@ -59,19 +43,16 @@ export function PrivacyPolicyPage() {
                   <ShieldCheck className="h-4 w-4 text-[#BFB79C]" aria-hidden="true" />
                   <span>How We Use It</span>
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#DDD9CE]">
-                  Solely to coordinate showroom appointments, prepare cabinetry recommendations with
-                  our team and sister company Apex Marble when requested, and communicate regarding
-                  your project.
+                <p className="mt-2 text-xs leading-relaxed text-[#DDD9CE]">
+                  Only to schedule consultations and coordinate your cabinetry project.
                 </p>
               </div>
             </div>
 
-            <div className="mt-8 border-t border-[#706C69]/60 pt-7">
+            <div className="mt-7 border-t border-[#706C69]/60 pt-6">
               <h3 className="font-serif text-2xl text-white">Questions or Data Requests</h3>
-              <p className="mt-2 text-sm text-[#DDD9CE]">
-                To update or remove any information you have shared with us, please reach out to our
-                San Jose showroom team directly:
+              <p className="mt-1.5 text-sm text-[#DDD9CE]">
+                Contact our San Jose showroom to update or remove your information:
               </p>
               <div className="mt-4 flex flex-wrap gap-6 text-sm">
                 <a

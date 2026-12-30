@@ -35,22 +35,21 @@ export function BlogPage() {
 
   return (
     <>
-      {/* Editorial Taupe Blog Header */}
-      <section className="border-b border-[#706C69]/55 bg-gradient-to-b from-[#3E3A39] to-[#4C4847] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6">
+      {/* Compact Editorial Blog Header */}
+      <section className="bg-[#4C4847] pt-8 pb-6 sm:pt-12 sm:pb-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-[11px] font-semibold tracking-[0.24em] text-[#BFB79C] uppercase">
             Cabinet Visions Journal
           </p>
-          <h1 className="mt-3 font-serif text-5xl font-light text-white sm:text-6xl">Blog</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#DDD9CE]">
-            Showroom updates, material insights, vendor news, and thoughtful guidance from our San Jose cabinetry and countertop specialists.
-          </p>
+          <h1 className="mt-1.5 font-serif text-3xl font-light text-white sm:text-4xl lg:text-5xl">
+            Blog
+          </h1>
         </div>
       </section>
 
       {/* Search & Posts Listing */}
-      <section className="bg-[#4C4847] py-16 sm:py-20">
-        <div className="mx-auto max-w-5xl px-6">
+      <section className="bg-[#4C4847] pt-2 pb-16 sm:pb-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* Bar: All Posts + Search */}
           <div className="flex flex-col justify-between gap-4 border-b border-[#706C69]/60 pb-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">

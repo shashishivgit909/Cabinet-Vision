@@ -1,75 +1,73 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Compass, Layers, ShieldCheck, Users } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { ABOUT_TEAM_COPY, SITE_INFO } from '../data/siteData';
 import { PartnerWall } from '../components/PartnerWall';
+import { LightboxModal, type LightboxImageItem } from '../components/LightboxModal';
 
-const PILLARS = [
+const ABOUT_SHOWROOM_PHOTOS: LightboxImageItem[] = [
   {
-    icon: Compass,
-    title: 'Walk Through Your Plans',
-    description:
-      'Bring us your architectural plans or remodel ideas and walk through your project step-by-step with our showroom specialists.',
+    id: 'about-1',
+    brand: 'Häcker Kitchens',
+    title: 'AV 2010 Cement Light & Cement Dark',
+    image: '/assets/collections/hacker-kitchens-cv-1.jpg',
   },
   {
-    icon: Layers,
-    title: 'Cabinets, Stone & Tile Together',
-    description:
-      'Together with our sister company Apex Marble in the same San Jose Tile Mile facility, coordinate cabinetry finishes directly alongside stone and tile.',
+    id: 'about-2',
+    brand: 'Bridgewood Cabinetry',
+    title: 'Classic Transitional Custom Kitchen',
+    image: '/assets/collections/bridgewood-cabinetry-cv-2.jpg',
   },
   {
-    icon: ShieldCheck,
-    title: 'Trade-Protective Practices',
-    description:
-      'We welcome interior designers, architects, and contractors—and remain deeply protective of professional trade practices.',
-  },
-  {
-    icon: Users,
-    title: 'Decades of Design Experience',
-    description:
-      'Our experienced team helps both homeowners and trade clients craft beautifully functional living spaces built to endure.',
+    id: 'about-3',
+    brand: 'Timberline',
+    title: 'Adelaide 900 Fluted Floating Vanity',
+    image: '/assets/collections/timberline-cv-5.webp',
   },
 ];
 
 export function AboutTeamPage() {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   return (
     <>
-      {/* Architectural Taupe Header */}
-      <section className="border-b border-[#706C69]/55 bg-gradient-to-b from-[#3E3A39] to-[#4C4847] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6">
+      {/* Compact Architectural Header (matching cabinetvisions.com/about-the-team) */}
+      <section className="bg-[#4C4847] pt-8 pb-6 sm:pt-12 sm:pb-10">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-[11px] font-semibold tracking-[0.24em] text-[#BFB79C] uppercase">
             {ABOUT_TEAM_COPY.visionHeading}
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-5xl font-light text-white sm:text-6xl">
+          <h1 className="mt-1.5 max-w-3xl font-serif text-3xl font-light text-white sm:text-4xl lg:text-5xl">
             About the Team
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#DDD9CE] sm:text-lg">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#DDD9CE] sm:text-base">
             {ABOUT_TEAM_COPY.metaSubtitle}
           </p>
         </div>
       </section>
 
       {/* Our Vision & Our Mission */}
-      <section className="bg-[#4C4847] py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+      <section className="bg-[#4C4847] py-10 sm:py-16">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
             <p className="text-[11px] font-semibold tracking-[0.24em] text-[#BFB79C] uppercase">
               {ABOUT_TEAM_COPY.visionHeading}
             </p>
-            <h2 className="mt-3 font-serif text-4xl font-light text-white sm:text-5xl">
+            <h2 className="mt-2.5 font-serif text-4xl font-light text-white sm:text-5xl">
               {ABOUT_TEAM_COPY.missionHeading}
             </h2>
             <div className="mt-4 h-[1.5px] w-16 bg-[#BFB79C]" />
-            <p className="mt-7 text-base leading-relaxed text-[#DDD9CE] sm:text-lg">
+            <p className="mt-6 text-base leading-relaxed text-[#DDD9CE]">
               {ABOUT_TEAM_COPY.missionText}
             </p>
 
-            <div className="mt-8 border-l-2 border-[#BFB79C] bg-[#3E3A39] p-6">
+            <div className="mt-7 border-l-2 border-[#BFB79C] bg-[#3E3A39] p-5">
               <p className="text-sm font-medium text-white">
                 {ABOUT_TEAM_COPY.availabilityNote}
               </p>
               <Link
                 to="/contact"
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] text-[#DDD9CE] uppercase transition-colors hover:text-[#BFB79C]"
+                className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.16em] text-[#DDD9CE] uppercase transition-colors hover:text-[#BFB79C]"
               >
                 <span>Schedule an Appointment</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -77,94 +75,108 @@ export function AboutTeamPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden border border-[#706C69]/75 bg-[#585452] p-2.5 shadow-xl shadow-black/25">
+          <div className="lg:col-span-7">
+            <div className="overflow-hidden border border-[#706C69]/75 bg-[#343130] shadow-xl shadow-black/25">
               <img
                 src="/assets/gallery/hacker-nussbaum-elegant.jpg"
                 alt="Architectural walnut cabinetry showroom display"
                 loading="lazy"
-                className="aspect-[16/11] w-full object-cover"
+                className="aspect-[16/10] w-full object-cover"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* What We Do */}
-      <section className="border-t border-[#706C69]/50 bg-[#3E3A39] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+      {/* Hairline Divider */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="h-px w-full bg-[#DDD9CE]/50" />
+      </div>
+
+      {/* What We Do + Unobstructed Showroom Photo Trio */}
+      <section className="bg-[#4C4847] py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
               <p className="text-[11px] font-semibold tracking-[0.24em] text-[#BFB79C] uppercase">
-                Retail &amp; Trade Collaboration
+                Retail &amp; Trade
               </p>
-              <h2 className="mt-3 font-serif text-4xl font-light text-white sm:text-5xl">
+              <h2 className="mt-2.5 font-serif text-4xl font-light text-white sm:text-5xl">
                 {ABOUT_TEAM_COPY.whatWeDoHeading}
               </h2>
               <div className="mt-4 h-[1.5px] w-16 bg-[#BFB79C]" />
             </div>
 
-            <div className="space-y-6 text-base leading-relaxed text-[#DDD9CE] lg:col-span-7">
+            <div className="space-y-5 text-base leading-relaxed text-[#DDD9CE] lg:col-span-8">
               {ABOUT_TEAM_COPY.whatWeDoParagraphs.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={pillar.title}
-                  className="border border-[#706C69]/65 bg-[#4C4847] p-7 transition-colors hover:border-[#BFB79C]"
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {ABOUT_SHOWROOM_PHOTOS.map((photo, idx) => (
+              <article
+                key={photo.id}
+                className="group overflow-hidden border border-[#706C69]/65 bg-[#4C4847] transition-all duration-300 hover:border-[#BFB79C]"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  aria-label={`Inspect ${photo.title}`}
+                  className="block aspect-[16/10] w-full overflow-hidden bg-[#2E2B2A]"
                 >
-                  <div className="inline-flex h-11 w-11 items-center justify-center border border-[#706C69] bg-[#3E3A39] text-[#BFB79C]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 font-serif text-2xl font-normal text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#DDD9CE]/90">
-                    {pillar.description}
+                  <img
+                    src={photo.image}
+                    alt={`${photo.brand} — ${photo.title}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </button>
+                <div className="border-t border-[#706C69]/45 px-4 py-3">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-[#BFB79C] uppercase">
+                    {photo.brand}
                   </p>
+                  <p className="mt-0.5 truncate font-serif text-lg text-white">{photo.title}</p>
                 </div>
-              );
-            })}
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
+      {/* Hairline Divider */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="h-px w-full bg-[#DDD9CE]/50" />
+      </div>
+
       {/* Meet the Team Showroom Crest Section */}
-      <section className="border-t border-[#706C69]/50 bg-[#4C4847] py-20 sm:py-24">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-[#706C69] bg-[#3E3A39]">
+      <section className="bg-[#4C4847] py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
+          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-[#706C69] bg-[#3E3A39]">
             <img
               src={SITE_INFO.logos.monogram}
               alt="Cabinet Visions logo"
-              className="logo-brand-header h-16 w-16 object-contain"
+              className="logo-brand-header h-14 w-14 object-contain"
             />
           </div>
-          <p className="mt-6 text-[11px] font-semibold tracking-[0.24em] text-[#BFB79C] uppercase">
-            San Jose Showroom Specialists
-          </p>
-          <h2 className="mt-2.5 font-serif text-4xl font-light text-white sm:text-5xl">
+          <h2 className="mt-6 font-serif text-4xl font-light text-white sm:text-5xl">
             {ABOUT_TEAM_COPY.meetTeamHeading}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#DDD9CE] sm:text-base">
-            Visit us in person inside the Apex Marble warehouse at {SITE_INFO.addressFull} to meet our design team, explore full-scale cabinetry displays from Häcker, Timberline, Electric Mirror, Bridgewood, and Canyon Creek, and bring your plans to life.
+          <p className="mx-auto mt-3 max-w-xl text-sm text-[#DDD9CE] sm:text-base">
+            Visit our San Jose showroom inside Apex Marble at {SITE_INFO.addressShort}.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 border border-[#DDD9CE] bg-[#DDD9CE] px-8 py-4 text-xs font-semibold tracking-[0.18em] text-[#3E3A39] uppercase transition-colors hover:bg-[#4C4847] hover:text-[#DDD9CE]"
+              className="inline-flex items-center gap-2 border border-[#DDD9CE] bg-[#DDD9CE] px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#3E3A39] uppercase transition-colors hover:bg-[#4C4847] hover:text-[#DDD9CE]"
             >
               <span>Book a Showroom Visit</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
               href={SITE_INFO.phoneHref}
-              className="inline-flex items-center gap-2 border border-[#DDD9CE]/75 bg-[#3E3A39] px-7 py-4 text-xs font-medium tracking-[0.16em] text-[#DDD9CE] uppercase transition-colors hover:bg-[#DDD9CE] hover:text-[#3E3A39]"
+              className="inline-flex items-center gap-2 border border-[#DDD9CE]/75 bg-[#3E3A39] px-7 py-3.5 text-xs font-medium tracking-[0.16em] text-[#DDD9CE] uppercase transition-colors hover:bg-[#DDD9CE] hover:text-[#3E3A39]"
             >
               <span>Call {SITE_INFO.phoneDisplay}</span>
             </a>
@@ -172,7 +184,19 @@ export function AboutTeamPage() {
         </div>
       </section>
 
+      {/* Hairline Divider */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="h-px w-full bg-[#DDD9CE]/60" />
+      </div>
+
       <PartnerWall />
+
+      <LightboxModal
+        items={ABOUT_SHOWROOM_PHOTOS}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onSelect={setLightboxIndex}
+      />
     </>
   );
 }

@@ -1,164 +1,184 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, Instagram, ArrowUpRight } from 'lucide-react';
-import { NAV_ITEMS, SITE_INFO } from '../data/siteData';
-import { BrandLogo } from './BrandLogo';
+import { MapPin } from 'lucide-react';
+import { SITE_INFO } from '../data/siteData';
 
+/**
+ * Exact Cabinet Visions footer matching cabinetvisions.com (#SITE_FOOTER / Footer Embed):
+ * - Signature #67635E warm slate-taupe canvas
+ * - Centered pure-white CV monogram + Cabinet Visions wordmark + THE PINNACLE OF DESIGN tagline
+ * - "Available via onsite and Appointment" + pill "Get Started" CTA
+ * - 3-column info grid: Phone & Email | Location & Socials (YouTube, Instagram, Facebook) | Copyright & Business Hours
+ * - Bottom Privacy Policy bar
+ */
 export function Footer() {
   return (
-    <footer className="border-t border-[#95918B]/40 bg-[#706C69] text-[#F2EFE7]">
-      {/* Elevated Taupe Consultation Banner */}
-      <div className="border-b border-[#95918B]/40 bg-[#585452]">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-12 md:flex-row md:items-center">
-          <div>
-            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#BFB79C] uppercase">
-              {SITE_INFO.ctaAvailability}
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-light text-white sm:text-4xl">
-              Let’s Bring Your Vision to Life
-            </h2>
-            <p className="mt-2 max-w-xl text-sm text-[#DDD9CE]">
-              Visit our San Jose showroom inside Apex Marble in Tile Mile or book a private design consultation.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3.5">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 border border-[#DDD9CE] bg-[#DDD9CE] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-[#3E3A39] uppercase transition-colors hover:bg-[#4C4847] hover:text-[#DDD9CE]"
-            >
-              <span>Get Started</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href={SITE_INFO.phoneHref}
-              className="inline-flex items-center gap-2 border border-[#DDD9CE]/75 bg-[#4C4847] px-6 py-3.5 text-xs font-medium tracking-[0.16em] text-[#DDD9CE] uppercase transition-colors hover:bg-[#DDD9CE] hover:text-[#3E3A39]"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#BFB79C]" aria-hidden="true" />
-              <span>{SITE_INFO.phoneAlt}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Footer Grid (matching #SITE_FOOTER #706C69 on cabinetvisions.com) */}
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-12">
-        {/* Brand Identity Column */}
-        <div className="lg:col-span-4">
-          <Link to="/" className="group inline-flex" aria-label="Cabinet Visions — Home">
-            <BrandLogo size="md" />
+    <footer
+      role="contentinfo"
+      className="w-full border-t border-white/15 bg-[#67635E] text-[#F6F3EC]"
+    >
+      <div className="mx-auto flex max-w-6xl flex-col gap-9 px-5 pt-10 pb-8 sm:gap-10 sm:px-6 sm:pt-12 sm:pb-9">
+        {/* Top Brand Banner (pure white header logo color kept identical everywhere) */}
+        <div className="flex flex-col items-center justify-center gap-5 text-center sm:flex-row sm:gap-9 lg:gap-11">
+          <Link
+            to="/"
+            aria-label="Cabinet Visions — Home"
+            className="group inline-flex shrink-0 items-center justify-center transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            <img
+              src={SITE_INFO.logos.monogram}
+              alt="Cabinet Visions logo"
+              width={197}
+              height={197}
+              className="logo-brand-header h-24 w-24 object-contain sm:h-32 sm:w-32 lg:h-40 lg:w-40"
+            />
           </Link>
 
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-[#F2EFE7]">
-            {SITE_INFO.locationNote}. Crafting kitchen, bath, laundry, office, and bespoke cabinetry spaces designed to last a lifetime.
-          </p>
+          <div className="flex max-w-[620px] flex-col items-center text-center">
+            <Link
+              to="/"
+              aria-label="Cabinet Visions"
+              className="flex w-full flex-col items-center gap-2.5 sm:gap-3"
+            >
+              <img
+                src={SITE_INFO.logos.wordmark}
+                alt="Cabinet Visions"
+                width={602}
+                height={81}
+                className="logo-brand-header h-auto w-full max-w-[300px] object-contain sm:max-w-[440px] lg:max-w-[540px]"
+              />
+              <img
+                src={SITE_INFO.logos.tagline}
+                alt="The Pinnacle of Design"
+                width={600}
+                height={26}
+                className="logo-brand-header h-auto w-full max-w-[280px] object-contain sm:max-w-[420px] lg:max-w-[520px]"
+              />
+            </Link>
 
-          <a
-            href={SITE_INFO.instagramUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="mt-6 inline-flex items-center gap-2.5 border border-[#DDD9CE]/70 bg-[#4C4847] px-4 py-2 text-xs tracking-[0.12em] text-[#DDD9CE] transition-colors hover:bg-[#DDD9CE] hover:text-[#3E3A39]"
-          >
-            <Instagram className="h-4 w-4 text-[#BFB79C]" aria-hidden="true" />
-            <span>Follow {SITE_INFO.instagramHandle}</span>
-          </a>
-        </div>
-
-        {/* Navigation Column */}
-        <div className="lg:col-span-2">
-          <h3 className="font-sans text-[11px] font-semibold tracking-[0.2em] text-white uppercase">
-            Explore
-          </h3>
-          <ul className="mt-5 space-y-3 text-sm text-[#F2EFE7]">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className="transition-colors hover:text-white hover:underline underline-offset-4">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link to="/privacy-policy" className="transition-colors hover:text-white hover:underline underline-offset-4">
-                Privacy Policy
+            <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-6">
+              <span className="text-sm font-semibold tracking-wide text-[#F4EFE6] sm:text-base">
+                {SITE_INFO.ctaAvailability}
+              </span>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center rounded-full border border-[#E6E0D5] bg-[#46433F] px-7 py-2.5 text-sm font-semibold text-[#F4EFE6] shadow-md shadow-black/20 transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#2B2927]"
+              >
+                Get Started
               </Link>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
 
-        {/* Showroom & Hours Column */}
-        <div className="lg:col-span-3">
-          <h3 className="font-sans text-[11px] font-semibold tracking-[0.2em] text-white uppercase">
-            Showroom &amp; Contact
-          </h3>
-          <ul className="mt-5 space-y-3.5 text-sm text-[#F2EFE7]">
-            <li>
+        {/* Middle 3-Column Info Grid */}
+        <div className="grid grid-cols-1 items-start gap-7 pt-2 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-12 lg:gap-8">
+          {/* Column 1: Phone & Email */}
+          <div className="flex flex-col items-center gap-2.5 font-serif text-xl leading-snug sm:items-start lg:col-span-3">
+            <a
+              href={SITE_INFO.phoneHref}
+              className="text-white underline decoration-1 underline-offset-4 transition-colors hover:text-[#E5D3B3]"
+            >
+              {SITE_INFO.phoneAlt}
+            </a>
+            <a
+              href={SITE_INFO.emailHref}
+              className="text-white underline decoration-1 underline-offset-4 transition-colors hover:text-[#E5D3B3]"
+            >
+              {SITE_INFO.emailDisplay}
+            </a>
+          </div>
+
+          {/* Column 2: Location & Social Icons */}
+          <div className="flex flex-col items-center gap-5 sm:items-start lg:col-span-5">
+            <a
+              href={SITE_INFO.mapsUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-3 text-sm font-semibold text-[#F4EFE6] underline underline-offset-4 transition-colors hover:text-[#E5D3B3] sm:text-base"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-flex h-9 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F4F1EA] text-[#232323] shadow-sm"
+              >
+                <MapPin className="h-5 w-5" />
+              </span>
+              <span>{SITE_INFO.addressShort}</span>
+            </a>
+
+            <div className="flex items-center gap-4 sm:pl-12">
+              {/* YouTube */}
               <a
-                href={SITE_INFO.mapsUrl}
+                href="https://www.youtube.com/@CabinetVisions/shorts"
                 target="_blank"
                 rel="noreferrer noopener"
-                className="flex items-start gap-2.5 transition-colors hover:text-white"
+                aria-label="Cabinet Visions on YouTube"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FF0000] text-white shadow-md shadow-black/25 transition-transform hover:-translate-y-0.5 hover:scale-105"
               >
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DDD9CE]" aria-hidden="true" />
-                <span>
-                  <span className="font-medium text-white">{SITE_INFO.addressShort}</span>
-                  <span className="block text-xs text-[#EAE6DC]">Inside Apex Marble · Tile Mile</span>
-                </span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
               </a>
-            </li>
-            <li>
+
+              {/* Instagram */}
               <a
-                href={SITE_INFO.phoneHref}
-                className="flex items-center gap-2.5 transition-colors hover:text-white"
+                href={SITE_INFO.instagramUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Cabinet Visions on Instagram"
+                style={{
+                  background:
+                    'radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)',
+                }}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white shadow-md shadow-black/25 transition-transform hover:-translate-y-0.5 hover:scale-105"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#DDD9CE]" aria-hidden="true" />
-                <span>{SITE_INFO.phoneAlt}</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
               </a>
-            </li>
-            <li>
+
+              {/* Facebook */}
               <a
-                href={SITE_INFO.emailHref}
-                className="flex items-center gap-2.5 transition-colors hover:text-white"
+                href="https://www.facebook.com/people/Cabinet-Visions/61588783948554/"
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Cabinet Visions on Facebook"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-md shadow-black/25 transition-transform hover:-translate-y-0.5 hover:scale-105"
               >
-                <Mail className="h-4 w-4 shrink-0 text-[#DDD9CE]" aria-hidden="true" />
-                <span>{SITE_INFO.emailDisplay}</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
               </a>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#DDD9CE]" aria-hidden="true" />
-              <span>
-                <span className="block font-medium text-white">Business Hours</span>
-                <span className="block text-xs leading-relaxed text-[#F2EFE7]">
-                  {SITE_INFO.hoursShort}
-                </span>
-                <span className="mt-0.5 block text-xs font-medium text-white">
-                  {SITE_INFO.hoursNote}
-                </span>
-              </span>
-            </li>
-          </ul>
+            </div>
+          </div>
+
+          {/* Column 3: Copyright & Business Hours */}
+          <div className="flex flex-col items-center gap-1 font-serif text-lg leading-snug text-[#EAE5DC] sm:col-span-2 sm:border-t sm:border-white/10 sm:pt-4 sm:text-center lg:col-span-4 lg:items-start lg:border-t-0 lg:pt-0 lg:text-left">
+            <p>{SITE_INFO.copyright}</p>
+            <p className="font-semibold text-white">Business Hours</p>
+            <p>{SITE_INFO.hoursShort}</p>
+            <p>{SITE_INFO.hoursNote}</p>
+          </div>
         </div>
 
-        {/* Privacy Statement Column */}
-        <div className="lg:col-span-3">
-          <h3 className="font-sans text-[11px] font-semibold tracking-[0.2em] text-white uppercase">
-            Privacy Policy
-          </h3>
-          <p className="mt-5 text-xs leading-relaxed text-[#F2EFE7]">
+        {/* Bottom Privacy Policy Bar */}
+        <div className="border-t border-white/15 pt-4 text-center font-serif text-base leading-relaxed text-[#F2EFE9] sm:text-left sm:text-lg">
+          <div>
+            <Link
+              to="/privacy-policy"
+              className="text-white underline underline-offset-4 transition-colors hover:text-[#E5D3B3]"
+            >
+              Privacy Policy:
+            </Link>
+          </div>
+          <p className="mt-1">
             {SITE_INFO.privacySummary} For full details, see our{' '}
             <Link
               to="/privacy-policy"
-              className="font-medium text-white underline decoration-[#DDD9CE] underline-offset-4 transition-colors hover:text-[#DDD9CE]"
+              className="text-white underline underline-offset-4 transition-colors hover:text-[#E5D3B3]"
             >
               Privacy Policy
             </Link>
             .
           </p>
-        </div>
-      </div>
-
-      {/* Bottom Legal Bar */}
-      <div className="border-t border-[#95918B]/35 bg-[#3E3A39]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-[#B9B5AC] sm:flex-row">
-          <p>{SITE_INFO.copyright}</p>
-          <p>San Jose · Santa Clara County · California</p>
         </div>
       </div>
     </footer>

@@ -90,22 +90,21 @@ export const NAV_ITEMS: NavItem[] = [
 export const ABOUT_HOME_COPY = {
   heading: 'About Us',
   paragraphs: [
-    'Cabinet Visions is a leading cabinet showroom located in the Tile Mile area of San Jose, CA, and is known for its visionary approach to cabinet designs. With a passion for creating spaces that reflect individuality, we bring a fresh perspective to every project. At Cabinet Visions, we believe in crafting environments that inspire and elevate the human experience.',
-    'In partnership with our sister company Apex Marble, and our amazing vendors, we are dedicated to offering a combination of cabinets, mirrors, stone, and tile for both retail and professional trade clients. Our mission is to provide exceptional products and design solutions that meet the unique needs of our clients, enhancing the way they interact with their surroundings.',
+    'Cabinet Visions is a leading cabinet showroom in San Jose’s Tile Mile, known for a visionary approach to cabinet design and spaces that elevate everyday living.',
+    'With our sister company Apex Marble and premier vendors, we offer cabinets, mirrors, stone, and tile for both retail and trade clients.',
   ],
 };
 
 export const ABOUT_TEAM_COPY = {
-  metaSubtitle:
-    'Our team has decades of experience in helping clients realize their dreams for their home design.',
+  metaSubtitle: 'Decades of experience helping clients realize their home design vision.',
   visionHeading: 'Our Vision',
   missionHeading: 'Our Mission',
   missionText:
-    'Cabinet Visions, along with our sister company Apex Marble, is committed to transforming spaces with high-quality cabinets, stone, and tile. We believe that great design not only adds aesthetic value but also enhances the functionality of every space. Our mission is to provide inspiring environments that elevate the human experience through exceptional craftsmanship and innovative designs.',
+    'Cabinet Visions, with our sister company Apex Marble, transforms spaces with quality cabinets, stone, and tile—pairing lasting craftsmanship with everyday functionality.',
   whatWeDoHeading: 'What We Do',
   whatWeDoParagraphs: [
-    'Cabinet Visions will work with you, your designers, your contractors, and other professionals involved with your project, to be sure that your space is transformed in the way you envisioned it. We strive to create true living spaces with you in mind. Bring us your plans, be prepared to walk through your project with us, and let us develop a design that works best for you.',
-    'We are open to trade professionals as well, and are very protective of trade practices. We encourage the trade to stop by and talk with us about how we can help your clients achieve their dreams.',
+    'We collaborate with you, your designers, and your contractors to turn your plans into true living spaces designed around you.',
+    'We welcome trade professionals and protect trade practices—stop by to see how we can help your clients.',
   ],
   availabilityNote: 'We are currently available via onsite and appointment as well.',
   meetTeamHeading: 'Meet the Team',
@@ -370,11 +369,11 @@ export const BLOG_POSTS: BlogPost[] = [
     likes: 1,
     image: '/assets/gallery/hacker-nussbaum-elegant.jpg',
     excerpt:
-      'If you’ve been watching cabinet and hardware prices climb lately, you’re not alone. We feel it, too. Across the building and remodeling industry, tariffs have added new layers of cost and complexity — making some homeowners pause and wonder if now is really the right time to move forward with their projects. At Cabinet Visions, we completely understand that hesitation. That’s why we took the time to reach out to each of our vendors to find out exactly how they’re responding to these changes.',
+      'Tariffs have raised cabinet and hardware costs across the industry. We reached out to each of our vendors to share transparent pricing updates and good news for your remodel.',
     highlights: [
-      'Direct communication with our cabinetry and hardware vendor-partners to provide transparent pricing guidance.',
-      'Flexible domestic and European options—from American-made lines like Bridgewood and Canyon Creek to German-engineered Häcker Kitchens.',
-      'Visit our San Jose showroom inside Apex Marble to review lead times, options, and current vendor updates for your project.',
+      'Direct pricing updates from our cabinetry and hardware vendor-partners.',
+      'Flexible American and German lines across Bridgewood, Canyon Creek, and Häcker.',
+      'Visit our San Jose showroom for current lead times and options.',
     ],
     originalUrl:
       'https://www.cabinetvisions.com/post/a-note-about-tariffs-and-some-good-news-for-our-clients',
@@ -390,11 +389,10 @@ export const BLOG_POSTS: BlogPost[] = [
     likes: 2,
     image: '/assets/blog/choosing-your-countertop.webp',
     excerpt:
-      'We recently had a few clients ask us about Silicosis as a hazard with Quartz countertops, as articles are making the rounds lately, but they are not telling a complete story. Since our sister company, Apex Marble, sells various countertop materials, we thought we should address these growing concerns.',
+      'Addressing recent questions about quartz and silicosis alongside our sister company Apex Marble—helping you compare quartz, natural stone, and porcelain with clarity.',
     highlights: [
-      'Understanding silica hazards from quartz and natural stone countertops—distinguishing fabrication dust exposure for workers from everyday installed use.',
-      'Low exposure risk for homeowners once countertops are fabricated and installed in your kitchen or bath.',
-      'Together with our sister company Apex Marble right in the same San Jose location, our team helps you compare quartz, natural stone, and porcelain surfaces with confidence.',
+      'Distinguishes fabrication dust risk from safe everyday installed use.',
+      'Compare quartz, natural stone, and porcelain directly at Apex Marble.',
     ],
     originalUrl: 'https://www.cabinetvisions.com/post/choosing-your-countertop',
   },

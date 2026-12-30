@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { Navbar } from './Navbar';
+import { Navbar, SiteMasthead } from './Navbar';
 import { Footer } from './Footer';
 
 export function Layout() {
@@ -11,8 +11,9 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#4C4847] text-[#DDD9CE]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#4C4847] text-[#DDD9CE]">
       <Navbar />
+      <SiteMasthead />
       <main id="main-content" className="flex-1">
         <Outlet />
       </main>

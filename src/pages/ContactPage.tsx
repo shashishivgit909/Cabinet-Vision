@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   MapPin,
   Phone,
@@ -11,6 +11,28 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { HEAR_ABOUT_OPTIONS, PROJECT_TYPES, SITE_INFO } from '../data/siteData';
+import { LightboxModal, type LightboxImageItem } from '../components/LightboxModal';
+
+const CONTACT_SHOWROOM_PREVIEW: LightboxImageItem[] = [
+  {
+    id: 'contact-1',
+    brand: 'Canyon Creek',
+    title: 'Caravel Door Style Showcase',
+    image: '/assets/collections/canyon-creek-cv-3.jpg',
+  },
+  {
+    id: 'contact-2',
+    brand: 'Stoll Industries',
+    title: 'Custom Metal Curio Cabinet (Study)',
+    image: '/assets/collections/stoll-industries-cv-4.jpg',
+  },
+  {
+    id: 'contact-3',
+    brand: 'Element Designs',
+    title: 'Architectural Aluminum & Glass Suite',
+    image: '/assets/collections/element-designs-cv-6.jpg',
+  },
+];
 
 interface FormState {
   firstName: string;
@@ -43,9 +65,22 @@ const INITIAL_STATE: FormState = {
 };
 
 export function ContactPage() {
-  const [form, setForm] = useState<FormState>(INITIAL_STATE);
+  const [searchParams] = useSearchParams();
+  const initialDesign = searchParams.get('design') ?? '';
+
+  const [form, setForm] = useState<FormState>(() => ({
+    ...INITIAL_STATE,
+    designName: initialDesign,
+  }));
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<FormState | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (initialDesign) {
+      setForm((prev) => ({ ...prev, designName: initialDesign }));
+    }
+  }, [initialDesign]);
 
   const toggleMulti = (field: 'projectTypes' | 'hearAbout', value: string) => {
     setForm((prev) => {
@@ -73,24 +108,24 @@ export function ContactPage() {
 
   return (
     <>
-      {/* Editorial Taupe Header */}
-      <section className="border-b border-[#706C69]/55 bg-gradient-to-b from-[#3E3A39] to-[#4C4847] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6">
+      {/* Compact Editorial Header */}
+      <section className="bg-[#4C4847] pt-8 pb-6 sm:pt-12 sm:pb-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-[11px] font-semibold tracking-[0.24em] text-[#BFB79C] uppercase">
             Contact Us
           </p>
-          <h1 className="mt-3 font-serif text-5xl font-light text-white sm:text-6xl">
+          <h1 className="mt-1.5 font-serif text-3xl font-light text-white sm:text-4xl lg:text-5xl">
             Let’s Bring Your Vision to Life
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#DDD9CE]">
-            We are here to help you bring your cabinet design vision to life. Whether you have inquiries, want to collaborate, or need consultations, feel free to reach out to our team. We are excited to discuss how we can turn your ideas into reality.
+          <p className="mt-3 max-w-xl text-sm text-[#DDD9CE] sm:text-base">
+            Whether you have inquiries, want to collaborate, or need a consultation, reach out to our team.
           </p>
         </div>
       </section>
 
       {/* Main Content Split */}
-      <section className="bg-[#4C4847] py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-12">
+      <section className="bg-[#4C4847] py-8 sm:py-14">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
           {/* Left: Consultation Form */}
           <div className="lg:col-span-7">
             <div className="border border-[#706C69]/70 bg-[#585452] p-7 shadow-lg shadow-black/20 sm:p-10">
@@ -100,14 +135,14 @@ export function ContactPage() {
                 </h2>
                 <p className="mt-2 text-sm text-[#DDD9CE]">
                   All questions with an <span className="font-semibold text-[#BFB79C]">*</span> are
-                  required fields. Please see our{' '}
+                  required. See our{' '}
                   <Link
                     to="/privacy-policy"
                     className="font-medium text-white underline decoration-[#BFB79C] underline-offset-4 hover:text-[#DDD9CE]"
                   >
                     privacy policy
-                  </Link>{' '}
-                  for how we will use your information.
+                  </Link>
+                  .
                 </p>
                 <p className="mt-3 inline-block border border-[#706C69]/75 bg-[#3E3A39] px-3.5 py-2 text-xs font-medium text-[#DDD9CE]">
                   {SITE_INFO.contactAvailability}
@@ -156,6 +191,16 @@ export function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-6">
+                  {initialDesign && (
+                    <div className="flex items-center gap-2.5 border border-[#BFB79C]/75 bg-[#3E3A39] px-4 py-3 text-xs text-[#DDD9CE]">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#BFB79C]" aria-hidden="true" />
+                      <span>
+                        Design Name pre-filled with:{' '}
+                        <strong className="font-semibold text-white">{initialDesign}</strong>
+                      </span>
+                    </div>
+                  )}
+
                   {error && (
                     <div
                       role="alert"
@@ -437,8 +482,8 @@ export function ContactPage() {
               <h2 className="mt-2 font-serif text-3xl font-light text-white">
                 Visit Cabinet Visions
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#DDD9CE]">
-                Located in the heart of Tile Mile in San Jose, inside the Apex Marble warehouse.
+              <p className="mt-1.5 text-sm text-[#DDD9CE]">
+                Inside Apex Marble · Tile Mile, San Jose
               </p>
 
               <ul className="mt-7 space-y-5 border-t border-[#706C69]/60 pt-6 text-sm">
@@ -490,9 +535,6 @@ export function ContactPage() {
                     <p className="font-medium text-white">Business Hours</p>
                     <p className="mt-0.5 text-xs text-[#DDD9CE]">{SITE_INFO.hoursShort}</p>
                     <p className="mt-1 text-xs font-medium text-[#BFB79C]">{SITE_INFO.hoursNote}</p>
-                    <p className="mt-2 text-xs text-[#B9B5AC]">
-                      Consultations: Mon–Sat, 9:00 AM – 4:30 PM by appointment. Closed Sunday.
-                    </p>
                   </div>
                 </li>
               </ul>
@@ -528,6 +570,52 @@ export function ContactPage() {
           </aside>
         </div>
       </section>
+
+      {/* Hairline Divider */}
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="h-px w-full bg-[#DDD9CE]/50" />
+      </div>
+
+      {/* Showroom Visual Strip (matching cabinetvisions.com/contact, 100% unobstructed photos) */}
+      <section aria-label="Showroom inspiration" className="bg-[#4C4847] py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {CONTACT_SHOWROOM_PREVIEW.map((item, idx) => (
+              <article
+                key={item.id}
+                className="group overflow-hidden border border-[#706C69]/65 bg-[#4C4847] transition-all duration-300 hover:border-[#BFB79C]"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  aria-label={`Inspect ${item.title}`}
+                  className="block aspect-[16/10] w-full overflow-hidden bg-[#2E2B2A]"
+                >
+                  <img
+                    src={item.image}
+                    alt={`${item.brand} — ${item.title}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </button>
+                <div className="border-t border-[#706C69]/45 px-4 py-3">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-[#BFB79C] uppercase">
+                    {item.brand}
+                  </p>
+                  <p className="mt-0.5 truncate font-serif text-lg text-white">{item.title}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <LightboxModal
+        items={CONTACT_SHOWROOM_PREVIEW}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onSelect={setLightboxIndex}
+      />
     </>
   );
 }
