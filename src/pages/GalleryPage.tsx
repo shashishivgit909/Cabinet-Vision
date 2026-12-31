@@ -9,6 +9,7 @@ import {
 } from '../data/collectionsData';
 import { useFavorites } from '../context/FavoritesContext';
 import { DesignCard } from '../components/DesignCard';
+import { AutoScrollFilterStrip } from '../components/AutoScrollFilterStrip';
 
 const PAGE_SIZE = 15;
 
@@ -115,16 +116,11 @@ export function GalleryPage() {
       {/* Filters + Spacious Unobstructed Photo Grid */}
       <section ref={gridTopRef} className="bg-[#4C4847] pt-2 pb-16 sm:pb-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          {/* Row 1: Brand Tabs */}
-          <div
-            className="flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0"
-            role="tablist"
-            aria-label="Filter gallery by partner"
-          >
+          {/* Row 1: Auto-Moving Brand Tabs */}
+          <AutoScrollFilterStrip ariaLabel="Filter gallery by partner">
             <button
               type="button"
-              role="tab"
-              aria-selected={selectedBrandSlug === 'all'}
+              aria-pressed={selectedBrandSlug === 'all'}
               onClick={() => {
                 setSelectedBrandSlug('all');
                 setCurrentPage(1);
@@ -143,8 +139,7 @@ export function GalleryPage() {
                 <button
                   key={partner.slug}
                   type="button"
-                  role="tab"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
                   onClick={() => {
                     setSelectedBrandSlug(partner.slug);
                     setCurrentPage(1);
@@ -159,12 +154,15 @@ export function GalleryPage() {
                 </button>
               );
             })}
-          </div>
+          </AutoScrollFilterStrip>
 
-          {/* Row 2: Color Palette Swatches + Door Style + Search */}
+          {/* Row 2: Auto-Moving Color Palette Swatches + Door Style + Search */}
           <div className="mt-4 flex flex-col gap-3.5 border-y border-[#706C69]/55 py-4 lg:flex-row lg:items-center lg:justify-between">
             {/* Color Swatches */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
+            <AutoScrollFilterStrip
+              ariaLabel="Filter by color palette"
+              className="min-w-0 lg:flex-1"
+            >
               {COLOR_SWATCHES.map((swatch) => {
                 const isSelected = selectedColor === swatch.key;
                 return (
@@ -191,7 +189,7 @@ export function GalleryPage() {
                   </button>
                 );
               })}
-            </div>
+            </AutoScrollFilterStrip>
 
             {/* Door Style + Search */}
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">

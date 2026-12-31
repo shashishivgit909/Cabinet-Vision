@@ -8,18 +8,14 @@ import {
   HOME_SLIDER_ITEMS,
 } from '../data/collectionsData';
 import { PartnerWall } from '../components/PartnerWall';
-import { LightboxModal, type LightboxImageItem } from '../components/LightboxModal';
 import { ShowroomImageSlider } from '../components/ShowroomImageSlider';
 import { DesignCard } from '../components/DesignCard';
+import { AutoScrollFilterStrip } from '../components/AutoScrollFilterStrip';
 
 const HOME_GRID_LIMIT = 9;
 
 export function HomePage() {
   const [selectedBrandSlug, setSelectedBrandSlug] = useState<string>('all');
-  const [lightboxState, setLightboxState] = useState<{
-    items: LightboxImageItem[];
-    index: number;
-  } | null>(null);
 
   const selectedPartner = useMemo(
     () => COLLECTION_PARTNERS_LIST.find((p) => p.slug === selectedBrandSlug),
@@ -41,11 +37,7 @@ export function HomePage() {
   return (
     <>
       {/* 1. Full-Width Automatic + Manual Image Slider (exact cabinetvisions.com top section beneath masthead) */}
-      <ShowroomImageSlider
-        items={HOME_SLIDER_ITEMS}
-        onZoom={(index) => setLightboxState({ items: HOME_SLIDER_ITEMS, index })}
-        pausedByModal={lightboxState !== null}
-      />
+      <ShowroomImageSlider items={HOME_SLIDER_ITEMS} />
 
       {/* Hairline Divider */}
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
@@ -76,44 +68,40 @@ export function HomePage() {
             </Link>
           </div>
 
-          {/* Clean Responsive Brand Filter Tabs (horizontally scrollable on small phones, wraps cleanly on tablet/desktop) */}
-          <div
-            className="mt-6 flex gap-2 overflow-x-auto border-b border-[#706C69]/55 pb-5 sm:mt-8 sm:flex-wrap sm:overflow-visible"
-            role="tablist"
-            aria-label="Filter featured collections by partner"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedBrandSlug === 'all'}
-              onClick={() => setSelectedBrandSlug('all')}
-              className={`shrink-0 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors sm:px-4 sm:text-xs ${
-                selectedBrandSlug === 'all'
-                  ? 'border border-[#DDD9CE] bg-[#DDD9CE] font-semibold text-[#3E3A39]'
-                  : 'border border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] hover:border-[#DDD9CE] hover:text-white'
-              }`}
-            >
-              All
-            </button>
-            {COLLECTION_PARTNERS_LIST.map((partner) => {
-              const isSelected = selectedBrandSlug === partner.slug;
-              return (
-                <button
-                  key={partner.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setSelectedBrandSlug(partner.slug)}
-                  className={`shrink-0 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors sm:px-4 sm:text-xs ${
-                    isSelected
-                      ? 'border border-[#DDD9CE] bg-[#DDD9CE] font-semibold text-[#3E3A39]'
-                      : 'border border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] hover:border-[#DDD9CE] hover:text-white'
-                  }`}
-                >
-                  {partner.name}
-                </button>
-              );
-            })}
+          {/* Auto-Moving Responsive Brand Filter Strip */}
+          <div className="mt-6 border-b border-[#706C69]/55 pb-5 sm:mt-8">
+            <AutoScrollFilterStrip ariaLabel="Filter featured collections by partner">
+              <button
+                type="button"
+                aria-pressed={selectedBrandSlug === 'all'}
+                onClick={() => setSelectedBrandSlug('all')}
+                className={`shrink-0 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors sm:px-4 sm:text-xs ${
+                  selectedBrandSlug === 'all'
+                    ? 'border border-[#DDD9CE] bg-[#DDD9CE] font-semibold text-[#3E3A39]'
+                    : 'border border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] hover:border-[#DDD9CE] hover:text-white'
+                }`}
+              >
+                All
+              </button>
+              {COLLECTION_PARTNERS_LIST.map((partner) => {
+                const isSelected = selectedBrandSlug === partner.slug;
+                return (
+                  <button
+                    key={partner.slug}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedBrandSlug(partner.slug)}
+                    className={`shrink-0 px-3.5 py-2 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors sm:px-4 sm:text-xs ${
+                      isSelected
+                        ? 'border border-[#DDD9CE] bg-[#DDD9CE] font-semibold text-[#3E3A39]'
+                        : 'border border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] hover:border-[#DDD9CE] hover:text-white'
+                    }`}
+                  >
+                    {partner.name}
+                  </button>
+                );
+              })}
+            </AutoScrollFilterStrip>
           </div>
 
           {/* Image-First Grid (100% unobstructed photos, opens Design Detail showcase, save heart below) */}
@@ -167,34 +155,34 @@ export function HomePage() {
 
           {/* Unobstructed Editorial Imagery */}
           <div className="lg:col-span-6">
-            <div className="grid grid-cols-12 gap-3.5 sm:gap-4">
-              <div className="col-span-8 overflow-hidden border border-[#706C69]/70 bg-[#3E3A39]">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-12 sm:gap-4">
+              <div className="overflow-hidden border border-[#706C69]/70 bg-[#3E3A39] sm:col-span-8">
                 <img
                   src="/assets/gallery/hacker-eiche-elegant.jpg"
                   alt="Hacker Eiche Elegant fluted oak kitchen cabinetry"
                   loading="lazy"
-                  className="aspect-[4/5] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover sm:aspect-[4/5]"
                 />
               </div>
-              <div className="col-span-4 flex flex-col justify-between gap-3.5 sm:gap-4">
+              <div className="grid grid-cols-2 gap-3.5 sm:col-span-4 sm:flex sm:flex-col sm:justify-between sm:gap-4">
                 <div className="overflow-hidden border border-[#706C69]/70 bg-[#3E3A39]">
                   <img
                     src="/assets/gallery/timberline-vanity.png"
                     alt="Timberline bath vanity in showroom"
                     loading="lazy"
-                    className="aspect-square w-full object-cover"
+                    className="aspect-square h-full w-full object-cover"
                   />
                 </div>
-                <div className="flex flex-1 flex-col justify-center border border-[#706C69]/75 bg-[#3E3A39] p-3.5 text-[#DDD9CE] sm:p-5">
+                <div className="flex flex-1 flex-col justify-center border border-[#706C69]/75 bg-[#3E3A39] p-4 text-[#DDD9CE] sm:p-5">
                   <img
                     src={SITE_INFO.logos.monogram}
                     alt="Cabinet Visions CV monogram"
-                    className="logo-brand-header h-9 w-9 object-contain sm:h-11 sm:w-11"
+                    className="logo-brand-header h-10 w-10 object-contain sm:h-11 sm:w-11"
                   />
                   <p className="mt-2.5 font-serif text-sm leading-snug text-white sm:mt-3 sm:text-base">
                     Inside Apex Marble · Tile Mile
                   </p>
-                  <p className="mt-1 text-[10px] text-[#B9B5AC] sm:text-[11px]">
+                  <p className="mt-1 text-[11px] text-[#B9B5AC]">
                     1730 Junction Ave #40
                   </p>
                 </div>
@@ -211,15 +199,6 @@ export function HomePage() {
 
       {/* 4. Our Vendor-Partners (Logo-Only Clickable Wall matching cabinetvisions.com) */}
       <PartnerWall />
-
-      <LightboxModal
-        items={lightboxState?.items ?? []}
-        activeIndex={lightboxState?.index ?? null}
-        onClose={() => setLightboxState(null)}
-        onSelect={(index) =>
-          setLightboxState((prev) => (prev ? { ...prev, index } : null))
-        }
-      />
     </>
   );
 }

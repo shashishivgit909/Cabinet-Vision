@@ -320,7 +320,7 @@ export function ContactPage() {
                           placeholder="(408) 555-0199"
                           value={form.phone}
                           onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                          className="w-full border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white placeholder:text-[#95918B] transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
+                          className="min-w-0 flex-1 border border-[#706C69] bg-[#3E3A39] px-3.5 py-2.5 text-sm text-white placeholder:text-[#95918B] transition-colors focus:border-[#DDD9CE] focus:bg-[#343130] focus:outline-none"
                         />
                       </div>
                     </div>

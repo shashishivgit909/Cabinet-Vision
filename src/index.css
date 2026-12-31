@@ -38,6 +38,15 @@
   filter: none;
 }
 
+/* Hide native scrollbar on sleek horizontal filter strips while keeping touch/wheel scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Inverts dark-ink transparent vendor logos cleanly for dark architectural taupe cards */
 .partner-logo-invert {
   filter: brightness(0) invert(1);

@@ -1,25 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Expand, Pause, Play, ArrowUpRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { CollectionItem } from '../data/collectionsData';
 
 interface ShowroomImageSliderProps {
   items: CollectionItem[];
-  onZoom: (index: number) => void;
-  pausedByModal?: boolean;
   autoPlayIntervalMs?: number;
 }
 
 export function ShowroomImageSlider({
   items,
-  onZoom,
-  pausedByModal = false,
-  autoPlayIntervalMs = 4500,
+  autoPlayIntervalMs = 4000,
 }: ShowroomImageSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocusWithin, setIsFocusWithin] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const total = items.length;
@@ -32,21 +25,15 @@ export function ShowroomImageSlider({
     setActiveIndex((prev) => (prev + 1) % total);
   }, [total]);
 
+  // Automatically slide periodically; resets cleanly after any manual slide
   useEffect(() => {
-    if (!isAutoPlaying || isHovered || isFocusWithin || pausedByModal || total <= 1) {
+    if (total <= 1) {
       return;
     }
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    const timer = window.setInterval(goNext, autoPlayIntervalMs);
-    return () => window.clearInterval(timer);
-  }, [isAutoPlaying, isHovered, isFocusWithin, pausedByModal, total, goNext, autoPlayIntervalMs]);
+    const timer = window.setTimeout(goNext, autoPlayIntervalMs);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, total, goNext, autoPlayIntervalMs]);
 
   const activeItem = items[activeIndex];
 
@@ -59,14 +46,6 @@ export function ShowroomImageSlider({
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div
           tabIndex={0}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          onFocus={() => setIsFocusWithin(true)}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget)) {
-              setIsFocusWithin(false);
-            }
-          }}
           onKeyDown={(e) => {
             if (e.key === 'ArrowLeft') {
               e.preventDefault();
@@ -110,26 +89,22 @@ export function ShowroomImageSlider({
                     alt={`${item.brand} — ${item.title}`}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                     fetchPriority={idx === 0 ? 'high' : 'auto'}
-                    onClick={() => onZoom(idx)}
-                    className="h-full w-full cursor-zoom-in object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Clean Architectural Caption & Manual/Auto Controls Bar (strictly BELOW image) */}
+          {/* Clean Architectural Caption & Manual Controls Bar (strictly BELOW image) */}
           <div className="border-t border-[#706C69]/60 bg-[#3E3A39] px-4 py-4 sm:px-6">
             <div className="flex flex-col justify-between gap-3.5 md:flex-row md:items-center">
               {/* Slide Brand + Title */}
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    to={`/collections/${activeItem.brandSlug}`}
-                    className="text-[11px] font-semibold tracking-[0.2em] text-[#BFB79C] uppercase transition-colors hover:text-white"
-                  >
+                  <span className="text-[11px] font-semibold tracking-[0.2em] text-[#BFB79C] uppercase">
                     {activeItem.brand}
-                  </Link>
+                  </span>
                   <span className="text-[#706C69]" aria-hidden="true">
                     ·
                   </span>
@@ -145,8 +120,8 @@ export function ShowroomImageSlider({
                 </Link>
               </div>
 
-              {/* Manual Arrows + Auto/Pause + Zoom + Collection Link */}
-              <div className="flex flex-wrap items-center gap-2">
+              {/* Manual Prev / Next */}
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={goPrev}
@@ -163,47 +138,13 @@ export function ShowroomImageSlider({
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setIsAutoPlaying((prev) => !prev)}
-                  aria-label={isAutoPlaying ? 'Pause automatic slider' : 'Resume automatic slider'}
-                  className="inline-flex h-10 items-center gap-1.5 border border-[#706C69] bg-[#4C4847] px-3 text-[11px] font-medium tracking-[0.14em] text-[#DDD9CE] uppercase transition-colors hover:border-[#DDD9CE] hover:bg-[#DDD9CE] hover:text-[#3E3A39]"
-                >
-                  {isAutoPlaying ? (
-                    <>
-                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Auto</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Paused</span>
-                    </>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onZoom(activeIndex)}
-                  aria-label={`Zoom ${activeItem.title}`}
-                  className="inline-flex h-10 items-center gap-1.5 border border-[#706C69] bg-[#4C4847] px-3 text-[11px] font-medium tracking-[0.14em] text-[#DDD9CE] uppercase transition-colors hover:border-[#DDD9CE] hover:bg-[#DDD9CE] hover:text-[#3E3A39]"
-                >
-                  <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Zoom</span>
-                </button>
-                <Link
-                  to={`/collections/${activeItem.brandSlug}`}
-                  className="inline-flex h-10 items-center gap-1.5 border border-[#DDD9CE] bg-[#DDD9CE] px-3.5 text-[11px] font-semibold tracking-[0.14em] text-[#3E3A39] uppercase transition-colors hover:bg-[#4C4847] hover:text-[#DDD9CE]"
-                >
-                  <span>Collection</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
               </div>
             </div>
 
             {/* Pagination Dots */}
             <div className="mt-3.5 flex flex-col items-start justify-between gap-2.5 border-t border-[#706C69]/40 pt-3 sm:flex-row sm:items-center">
               <p className="text-[11px] tracking-wide text-[#B9B5AC]">
-                Click image to scroll through vendor images
+                Use arrows or dots to scroll through vendor images
               </p>
               <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Select slide">
                 {items.map((item, idx) => {

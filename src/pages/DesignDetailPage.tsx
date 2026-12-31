@@ -273,7 +273,7 @@ export function DesignDetailPage() {
             {/* Interactive Thumbnail Filmstrip */}
             <div
               aria-label="Design filmstrip"
-              className="flex gap-2 overflow-x-auto border-t border-[#706C69]/45 bg-[#343130] px-4 py-3 sm:px-6"
+              className="no-scrollbar flex gap-2 overflow-x-auto border-t border-[#706C69]/45 bg-[#343130] px-4 py-3 sm:px-6"
             >
               {filmstripItems.map(({ item: thumb }) => {
                 const isCurrent = thumb.id === item.id;

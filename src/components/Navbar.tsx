@@ -10,9 +10,9 @@ import { useFavorites } from '../context/FavoritesContext';
 import { BrandLogo } from './BrandLogo';
 
 /**
- * Sticky top navigation bar mirroring cabinetvisions.com's top nav row,
- * paired with <SiteMasthead /> right below it so the monumental logo takes
- * prominent space at the top of the page while navigation stays accessible on scroll and mobile.
+ * Sticky top navigation bar mirroring cabinetvisions.com's top nav row.
+ * Paired with <SiteMasthead /> directly below so the monumental official logo
+ * stays identical in size, proportion, and placement across EVERY page and viewport.
  */
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -32,7 +32,7 @@ export function Navbar() {
   }, [location.pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 180);
+    const onScroll = () => setScrolled(window.scrollY > 170);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -74,17 +74,19 @@ export function Navbar() {
             : 'border-[#706C69]/35 bg-[#4C4847]'
         }`}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          {/* Compact pure-white brand mark shown on mobile & on desktop once scrolled past monumental masthead */}
-          <Link
-            to="/"
-            aria-label="Cabinet Visions — Home"
-            className={`group inline-flex items-center transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DDD9CE] ${
-              scrolled ? 'opacity-100' : 'opacity-100 lg:pointer-events-none lg:opacity-0'
-            }`}
-          >
-            <BrandLogo size="xs" />
-          </Link>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
+          {/* Exact-proportion compact brand lockup fades in ONLY after scrolling past the monumental masthead (avoids duplicate logos on mobile & desktop) */}
+          <div className="flex min-w-0 items-center">
+            <Link
+              to="/"
+              aria-label="Cabinet Visions — Home"
+              className={`group inline-flex w-[150px] items-center transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DDD9CE] sm:w-[178px] ${
+                scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'
+              }`}
+            >
+              <BrandLogo size="compact" />
+            </Link>
+          </div>
 
           {/* Desktop Navigation Links (centered/editorial like cabinetvisions.com) */}
           <div className="hidden items-center gap-7 lg:flex">
@@ -269,11 +271,11 @@ export function Navbar() {
           </div>
 
           {/* Right: Saved Favorites badge + quick CTA when scrolled on desktop */}
-          <div className="hidden items-center justify-end gap-2.5 lg:flex">
+          <div className="hidden w-[178px] items-center justify-end gap-2 lg:flex">
             <Link
               to="/favorites"
               aria-label={`Saved favorites (${savedIds.length})`}
-              className="inline-flex items-center gap-1.5 border border-[#706C69] bg-[#3E3A39] px-3 py-1.5 text-[11px] font-medium tracking-[0.12em] text-[#DDD9CE] uppercase transition-colors hover:border-[#DDD9CE] hover:text-white"
+              className="inline-flex items-center gap-1.5 border border-[#706C69] bg-[#3E3A39] px-2.5 py-1.5 text-[11px] font-medium tracking-[0.12em] text-[#DDD9CE] uppercase transition-colors hover:border-[#DDD9CE] hover:text-white"
             >
               <Heart
                 className={`h-3.5 w-3.5 ${savedIds.length > 0 ? 'fill-[#BFB79C] text-[#BFB79C]' : ''}`}
@@ -284,7 +286,7 @@ export function Navbar() {
 
             <Link
               to="/contact"
-              className={`inline-flex items-center gap-1.5 border border-[#DDD9CE] bg-[#DDD9CE] px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#3E3A39] uppercase transition-all duration-300 hover:bg-[#4C4847] hover:text-[#DDD9CE] ${
+              className={`inline-flex items-center gap-1.5 border border-[#DDD9CE] bg-[#DDD9CE] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#3E3A39] uppercase transition-all duration-300 hover:bg-[#4C4847] hover:text-[#DDD9CE] ${
                 scrolled ? 'opacity-100' : 'pointer-events-none opacity-0'
               }`}
             >
@@ -297,7 +299,7 @@ export function Navbar() {
             <Link
               to="/favorites"
               aria-label={`Saved favorites (${savedIds.length})`}
-              className="inline-flex h-10 items-center justify-center gap-1 rounded-full border border-[#706C69] bg-[#3E3A39] px-3 text-xs font-medium text-[#DDD9CE] transition-colors hover:border-[#DDD9CE] hover:text-white"
+              className="inline-flex h-9 items-center justify-center gap-1 rounded-full border border-[#706C69] bg-[#3E3A39] px-3 text-xs font-medium text-[#DDD9CE] transition-colors hover:border-[#DDD9CE] hover:text-white"
             >
               <Heart
                 className={`h-3.5 w-3.5 ${savedIds.length > 0 ? 'fill-[#BFB79C] text-[#BFB79C]' : ''}`}
@@ -308,7 +310,7 @@ export function Navbar() {
             <a
               href={SITE_INFO.phoneHref}
               aria-label={`Call ${SITE_INFO.phoneDisplay}`}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] transition-colors hover:border-[#DDD9CE] hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] transition-colors hover:border-[#DDD9CE] hover:text-white"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -318,9 +320,9 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] transition-colors hover:border-[#DDD9CE] hover:text-white"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#706C69] bg-[#3E3A39] text-[#DDD9CE] transition-colors hover:border-[#DDD9CE] hover:text-white"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
@@ -329,7 +331,7 @@ export function Navbar() {
         {mobileOpen && (
           <div
             id="mobile-menu"
-            className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-[#706C69]/60 bg-[#3E3A39] px-5 pt-3 pb-7 lg:hidden"
+            className="max-h-[calc(100dvh-56px)] overflow-y-auto border-t border-[#706C69]/60 bg-[#3E3A39] px-5 pt-3 pb-7 lg:hidden"
           >
             <div className="flex flex-col divide-y divide-[#706C69]/40">
               <NavLink
@@ -467,30 +469,31 @@ export function Navbar() {
 }
 
 /**
- * Monumental Cabinet Visions Brand Masthead matching #SITE_HEADER on cabinetvisions.com:
- * - Prominent full-scale pure-white CV monogram + "Cabinet Visions" + "THE PINNACLE OF DESIGN"
+ * Monumental Cabinet Visions Brand Masthead identical across EVERY page (Home & all subpages),
+ * matching #SITE_HEADER on cabinetvisions.com:
+ * - Exact aspect-locked pure-white CV monogram + "Cabinet Visions" + "THE PINNACLE OF DESIGN"
  * - Showroom Location, Phone, Business Hours & "Learn More" CTA row directly beneath
  * - Signature crisp 1px #DDD9CE horizontal hairline divider
  */
 export function SiteMasthead() {
   return (
     <header className="w-full bg-[#4C4847]">
-      <div className="mx-auto max-w-6xl px-5 pt-7 pb-6 sm:px-6 sm:pt-10 sm:pb-8 lg:pt-12 lg:pb-10">
-        {/* Prominent Monumental Brand Logo (takes leading presence at the start of the page, exact cabinetvisions.com proportion) */}
+      <div className="mx-auto max-w-6xl px-4 pt-6 pb-5 sm:px-6 sm:pt-10 sm:pb-8 lg:pt-12 lg:pb-10">
+        {/* Exact Monumental Brand Logo (identical position, proportion & color on every page and viewport) */}
         <div className="flex justify-center">
           <Link
             to="/"
             aria-label="Cabinet Visions — Home"
-            className="group inline-flex w-full justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DDD9CE]"
+            className="group flex w-full justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DDD9CE]"
           >
             <BrandLogo size="hero" />
           </Link>
         </div>
 
-        {/* Showroom Contact, Location, Business Hours & Learn More CTA (mirroring cabinetvisions.com header rows) */}
-        <div className="mt-7 grid grid-cols-1 items-center gap-4 border-t border-[#706C69]/45 pt-6 sm:mt-9 sm:grid-cols-2 lg:mt-10 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-6">
+        {/* Showroom Contact, Location, Business Hours & Learn More CTA */}
+        <div className="mt-6 grid grid-cols-1 items-center gap-4 border-t border-[#706C69]/45 pt-5 sm:mt-8 sm:grid-cols-2 sm:pt-6 lg:mt-10 lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-6">
           {/* Location & Connect */}
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+          <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 lg:col-span-1">
             <a
               href={SITE_INFO.mapsUrl}
               target="_blank"
@@ -500,11 +503,11 @@ export function SiteMasthead() {
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#DDD9CE] text-[#4C4847] transition-colors group-hover:bg-white">
                 <MapPin className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span className="leading-tight">
+              <span className="min-w-0 leading-tight">
                 <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#BFB79C] uppercase">
                   Location
                 </span>
-                <span className="text-xs sm:text-sm">{SITE_INFO.addressShort}</span>
+                <span className="block truncate text-xs sm:text-sm">{SITE_INFO.addressShort}</span>
               </span>
             </a>
 
@@ -525,7 +528,7 @@ export function SiteMasthead() {
           </div>
 
           {/* Business Hours */}
-          <div className="flex items-start gap-2.5 text-xs text-[#DDD9CE] sm:col-span-2 lg:col-span-1 lg:items-center">
+          <div className="flex items-start gap-2.5 text-xs text-[#DDD9CE] sm:col-span-1 lg:items-center">
             <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#BFB79C] lg:mt-0" aria-hidden="true" />
             <div className="leading-snug">
               <span className="font-semibold tracking-[0.14em] text-[#BFB79C] uppercase">
@@ -536,8 +539,8 @@ export function SiteMasthead() {
             </div>
           </div>
 
-          {/* Learn More Button (exact Wix primary outlined/filled button style) */}
-          <div className="sm:col-span-2 lg:col-span-1">
+          {/* Learn More Button */}
+          <div className="sm:col-span-1 sm:justify-self-end lg:justify-self-auto">
             <Link
               to="/contact"
               className="inline-flex w-full items-center justify-center gap-2 border border-[#DDD9CE] bg-[#4C4847] px-6 py-2.5 text-xs font-medium tracking-[0.18em] text-[#DDD9CE] uppercase transition-colors hover:bg-[#DDD9CE] hover:text-[#4C4847] sm:w-auto"
@@ -549,8 +552,8 @@ export function SiteMasthead() {
         </div>
       </div>
 
-      {/* Signature 1px #DDD9CE Hairline Divider (matching #comp-mehq4agt on cabinetvisions.com) */}
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      {/* Signature 1px #DDD9CE Hairline Divider */}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="h-px w-full bg-[#DDD9CE]/70" />
       </div>
     </header>

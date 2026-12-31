@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { SITE_INFO } from '../data/siteData';
+import { BrandLogo } from './BrandLogo';
 
 /**
  * Exact Cabinet Visions footer matching cabinetvisions.com (#SITE_FOOTER / Footer Embed):
  * - Signature #67635E warm slate-taupe canvas
- * - Centered pure-white CV monogram + Cabinet Visions wordmark + THE PINNACLE OF DESIGN tagline
+ * - Same exact horizontal pure-white BrandLogo proportions as the header on all viewports
  * - "Available via onsite and Appointment" + pill "Get Started" CTA
  * - 3-column info grid: Phone & Email | Location & Socials (YouTube, Instagram, Facebook) | Copyright & Business Hours
  * - Bottom Privacy Policy bar
@@ -16,56 +17,27 @@ export function Footer() {
       role="contentinfo"
       className="w-full border-t border-white/15 bg-[#67635E] text-[#F6F3EC]"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-9 px-5 pt-10 pb-8 sm:gap-10 sm:px-6 sm:pt-12 sm:pb-9">
-        {/* Top Brand Banner (pure white header logo color kept identical everywhere) */}
-        <div className="flex flex-col items-center justify-center gap-5 text-center sm:flex-row sm:gap-9 lg:gap-11">
+      <div className="mx-auto flex max-w-6xl flex-col gap-9 px-4 pt-10 pb-8 sm:gap-10 sm:px-6 sm:pt-12 sm:pb-9">
+        {/* Top Brand Banner — exact same logo lockup & proportions as header */}
+        <div className="flex flex-col items-center gap-5 text-center">
           <Link
             to="/"
             aria-label="Cabinet Visions — Home"
-            className="group inline-flex shrink-0 items-center justify-center transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex w-full justify-center"
           >
-            <img
-              src={SITE_INFO.logos.monogram}
-              alt="Cabinet Visions logo"
-              width={197}
-              height={197}
-              className="logo-brand-header h-24 w-24 object-contain sm:h-32 sm:w-32 lg:h-40 lg:w-40"
-            />
+            <BrandLogo size="footer" />
           </Link>
 
-          <div className="flex max-w-[620px] flex-col items-center text-center">
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-6">
+            <span className="text-sm font-semibold tracking-wide text-[#F4EFE6] sm:text-base">
+              {SITE_INFO.ctaAvailability}
+            </span>
             <Link
-              to="/"
-              aria-label="Cabinet Visions"
-              className="flex w-full flex-col items-center gap-2.5 sm:gap-3"
+              to="/contact"
+              className="inline-flex w-full max-w-[240px] items-center justify-center rounded-full border border-[#E6E0D5] bg-[#46433F] px-7 py-2.5 text-sm font-semibold text-[#F4EFE6] shadow-md shadow-black/20 transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#2B2927] sm:w-auto"
             >
-              <img
-                src={SITE_INFO.logos.wordmark}
-                alt="Cabinet Visions"
-                width={602}
-                height={81}
-                className="logo-brand-header h-auto w-full max-w-[300px] object-contain sm:max-w-[440px] lg:max-w-[540px]"
-              />
-              <img
-                src={SITE_INFO.logos.tagline}
-                alt="The Pinnacle of Design"
-                width={600}
-                height={26}
-                className="logo-brand-header h-auto w-full max-w-[280px] object-contain sm:max-w-[420px] lg:max-w-[520px]"
-              />
+              Get Started
             </Link>
-
-            <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-6">
-              <span className="text-sm font-semibold tracking-wide text-[#F4EFE6] sm:text-base">
-                {SITE_INFO.ctaAvailability}
-              </span>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-[#E6E0D5] bg-[#46433F] px-7 py-2.5 text-sm font-semibold text-[#F4EFE6] shadow-md shadow-black/20 transition-all hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#2B2927]"
-              >
-                Get Started
-              </Link>
-            </div>
           </div>
         </div>
 
@@ -81,7 +53,7 @@ export function Footer() {
             </a>
             <a
               href={SITE_INFO.emailHref}
-              className="text-white underline decoration-1 underline-offset-4 transition-colors hover:text-[#E5D3B3]"
+              className="break-all text-white underline decoration-1 underline-offset-4 transition-colors hover:text-[#E5D3B3]"
             >
               {SITE_INFO.emailDisplay}
             </a>
